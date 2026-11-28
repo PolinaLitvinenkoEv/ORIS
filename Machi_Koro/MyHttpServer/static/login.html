@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход - Machi Koro Wiki</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+    <img class="bg-sign" src="Images/tablet.png" alt="Machi Koro Table">
+    <div class="top-nav">
+        <div class="logo-area">
+            <img class="logo-icon" src="Images/cube.png" alt="Кубик">
+            <img class="logo-text" src="Images/MachiKoroWiki2.png" alt="Machi Koro Wiki">
+        </div>
+        <a href="index.html" class="home-btn">
+            <img src="Images/homewhite.png" alt="Дом"> На главную
+        </a>
+    </div>
+    <div class="login-container">
+
+        <div class="form-header">
+            <img src="Images/cube.png" alt="Кубик">
+            <h1>Вход</h1>
+        </div>
+
+        <form id="loginForm">
+            <div class="input-group">
+                <img class="input-icon" src="Images/iconpeople.png" alt="Пользователь">
+                <input type="text" id="logUsername" placeholder="Логин или email" required>
+            </div>
+            <div class="input-group">
+                <img class="input-icon2" src="Images/zamokblue.png" alt="Замок">
+                <input type="password" id="logPassword" placeholder="Пароль" required>
+                <img class="eye-icon" src="Images/open.png" alt="Показать пароль" id="eyeIcon">
+            </div>
+            <label class="checkbox-container">
+                <input type="checkbox" name="remember">
+                <span class="checkmark-svg">
+                    <svg viewBox="0 0 24 24">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                </span>
+                Запомнить меня
+            </label>
+
+            <button type="submit" class="login-btn">Войти</button>
+        </form>
+
+        <div class="divider">
+            <span>или</span>
+        </div>
+
+        <div class="bottom-links">
+            <a href="register.html">Зарегистрироваться</a>
+        </div>
+
+    </div>
+
+    <script>
+        const passwordInput = document.getElementById('logPassword');
+        const eyeIcon = document.getElementById('eyeIcon');
+
+        eyeIcon.addEventListener('click', function () {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            if (type === 'text') {
+                eyeIcon.src = 'Images/close.png';
+            } else {
+                eyeIcon.src = 'Images/open.png';
+            }
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('logUsername').value;
+            const password = document.getElementById('logPassword').value;
+
+            const res = await fetch('/api/auth/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: `loginOrEmail=${encodeURIComponent(username)}&password=${encodeURIComponent(password)}`
+            });
+
+            const data = await res.json();
+            if (data.success) {
+                document.cookie = `user_session=${data.token}; path=/; max-age=${7 * 24 * 60 * 60}`;
+                window.location.href = 'index.html';
+            } else {
+                alert(data.message);
+            }
+        });
+    </script>
+</body>
+</html>

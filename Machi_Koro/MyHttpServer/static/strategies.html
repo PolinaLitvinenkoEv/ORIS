@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Стратегии - Machi Koro Wiki</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/strategies.css">
+</head>
+<body>
+    <div class="page-content">
+        <header class="header">
+            <div class="header_logo">
+                <div class="left-header">
+                    <img class="cube" width="90" src="Images/cube.png" alt="Кубик">
+                    <img class="MachiKoroWikiLogo" width="300" src="Images/MachiKoroWiki2.png" alt="Machi Koro Wiki">
+                </div>
+            </div>
+            <div class="search">
+                <input type="text" id="globalSearchInput" placeholder="Поиск по вики...">
+                <button onclick="performGlobalSearch()"><img src="Images/search.png" alt="Поиск"></button>
+            </div>
+            <div class="right-logo" id="authButtons">
+            </div>
+        </header>
+
+        <div class="left-page">
+            <aside class="sidebar">
+                <nav class="menu">
+                    <a href="index.html" class="menu-item"><div class="icon-box"><img class="menu-icon" width="35" src="Images/house.png"></div>Главная</a>
+                    <a href="rulesgame.html" class="menu-item"><div class="icon-box"><img class="menu-icon" width="65" src="Images/book.png"></div>Правила игры</a>
+                    <details class="menu-dropdown">
+                        <summary class="menu-item">
+                            <div class="icon-box"><img class="menu-icon" width="50" src="Images/cardsblack.png"></div>Карточки
+                            <svg class="arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </summary>
+                        <div class="menu_submenu">
+                            <a href="cards.html"><div class="icon-box"><img class="Game_cards" width="35" src="Images/Cardsleft.png"></div>Игровые карты</a>
+                            <a href="extras.html"><div class="icon-box"><img class="Dop_cards" width="30" src="Images/monets.png"></div>Доп. элементы</a>
+                        </div>
+                    </details>
+                    <a href="history.html" class="menu-item"><div class="icon-box"><img class="menu-icon" width="40" src="Images/history.png"></div>История игры</a>
+                    <a href="strategies.html" class="menu-item menu-item--active"><div class="icon-box"><img class="menu-icon" width="70" src="Images/mozg.png"></div>Стратегии</a>
+                    <a href="faq.html" class="menu-item"><div class="icon-box"><img class="menu-icon" width="38" src="Images/quastion.png"></div>FAQ</a>
+                    <a href="feedback.html" class="menu-item"><div class="icon-box"><img class="menu-icon" width="38" src="Images/letter.png"></div>Обратная связь</a>
+                </nav>
+            </aside>
+
+            <main class="content">
+                <section class="strategies-header">
+                    <h1>Стратегии<br>Machi Koro</h1>
+                    <p>Правильная стратегия — ключ к победе! Здесь вы найдёте лучшие тактики, полезные советы и проверенные комбинации для игры в Machi Koro.</p>
+                </section>
+
+                <section>
+                    <div class="section-title-wrapper">
+                        <img src="Images/mozgcolor.png" width="40" alt="Стратегии">
+                        <h2>Популярные стратегии</h2>
+                    </div>
+                    <div class="strategies-grid">
+
+                        <div class="strategy-card">
+                            <div class="strategy-card-header">
+                                <img src="Images/redhouse.png" alt="Пекарня">
+                                <h3>Стратегия на Пекарне</h3>
+                            </div>
+                            <p>Надёжный источник дохода на ранней стадии. Позволяет быстро разогнать экономику.</p>
+                            <ul>
+                                <li>Скупайте карты, которые активируют Пекарню (Пшеничное поле).</li>
+                                <li>Быстро накопите на Вокзал (4 монеты).</li>
+                                <li>Хорошо работает с картой «Ранчо» (синяя).</li>
+                            </ul>
+                        </div>
+
+                        <div class="strategy-card">
+                            <div class="strategy-card-header">
+                                <img src="Images/cafe.png" alt="Кафе">
+                                <h3>Стратегия на Кафе</h3>
+                            </div>
+                            <p>Кафе даёт стабильный доход и хорошо сочетается с другими постройками.</p>
+                            <ul>
+                                <li>Мешайте соперникам копить на дорогие покупки.</li>
+                                <li>Отлично работает на числах 3 и 9.</li>
+                                <li>Покупайте несколько Кафе, чтобы забирать больше монет.</li>
+                            </ul>
+                        </div>
+
+                        <div class="strategy-card">
+                            <div class="strategy-card-header">
+                                <img src="Images/farm.png" alt="Ферма">
+                                <h3>Стратегия на Ферме</h3>
+                            </div>
+                            <p>Ферма — основа сильного старта. Приносит монеты в чужой ход.</p>
+                            <ul>
+                                <li>Покупайте зеленые карты, которые активируются на 2.</li>
+                                <li>Соберите 3-4 Фермы для стабильного притока монет.</li>
+                                <li>Хорошо комбинируется с Сыроварней.</li>
+                            </ul>
+                        </div>
+
+                        <div class="strategy-card">
+                            <div class="strategy-card-header">
+                                <img src="Images/stadion.png" alt="Стадион">
+                                <h3>Стратегия на Стадионе</h3>
+                            </div>
+                            <p>Стадион приносит большие деньги, но требует подготовки.</p>
+                            <ul>
+                                <li>Стройте Стадион (фиолетовая карта) в середине игры.</li>
+                                <li>Он забирает 2 монеты у каждого соперника.</li>
+                                <li>Будьте готовы, что соперники начнут мстить.</li>
+                            </ul>
+                        </div>
+
+                        <div class="strategy-card">
+                            <div class="strategy-card-header">
+                                <img src="Images/builings.png" alt="Город">
+                                <h3>Городская стратегия</h3>
+                            </div>
+                            <p>Сбалансированное развитие города для максимума монет.</p>
+                            <ul>
+                                <li>Не покупайте всё подряд, следите за кубиком.</li>
+                                <li>Комбинируйте синие (доход в чужой ход) и зеленые (в свой).</li>
+                                <li>Развивайте те числа, которые выпадают чаще всего.</li>
+                            </ul>
+                        </div>
+
+                        <div class="strategy-card">
+                            <div class="strategy-card-header">
+                                <img src="Images/cards.png" alt="Комбинации">
+                                <h3>Комбинации карт</h3>
+                            </div>
+                            <p>Лучшие связки карт, которые работают на практике.</p>
+                            <ul>
+                                <li>Пшеничное поле + Пекарня (ранний доход).</li>
+                                <li>Лес + Лесопилка (доход на 5).</li>
+                                <li>Ранчо + Сыроварня (доход на 7 и 8).</li>
+                            </ul>
+                        </div>
+
+                    </div>
+                </section>
+
+                <section class="tips-section">
+                    <div class="tips-text">
+                        <h3><img src="Images/lamp.png" width="55" alt="Новички"> Для новичков</h3>
+                        <ul>
+                            <li>Не забывайте про кубик — он решает многое! Покупайте карты под часто выпадающие числа.</li>
+                            <li>Старайтесь строить разные типы зданий, чтобы не зависеть от одного броска.</li>
+                            <li>Следите за доходами соперников — если у них много монет, покупайте красные карты.</li>
+                            <li>Не тратьте все монеты сразу. Оставляйте 1-2 монеты на случай, если понадобится купить карту.</li>
+                            <li>Учитесь у других — наблюдайте за их тактикой и адаптируйтесь.</li>
+                        </ul>
+                    </div>
+                    <img class="tips-img" src="Images/cubes.png" alt="Новичок">
+                </section>
+
+                <section class="advanced-section">
+                    <div class="advanced-text">
+                        <h3><img src="Images/mishen.png" width="55" alt="Опытные"> Для опытных</h3>
+                        <ul>
+                            <li>Комбо из 3+ зданий одного типа (синие карты). Например, три Шахты или три Леса дают отличный пассивный доход.</li>
+                            <li>Быстрый старт через зелёные карты (например, Ферма + Сыроварня).</li>
+                            <li>Контроль ключевых карт: Вокзал позволяет бросать два кубика, а Стадион — забирать деньги.</li>
+                            <li>Агрессивная стратегия: блокировка оппонентов с помощью красных карт (Ресторан) или фиолетовых (Налоговая инспекция).</li>
+                        </ul>
+                    </div>
+                    <img class="advanced-img" src="Images/cardswin.png" alt="Комбо">
+                </section>
+            </main>
+        </div>
+
+        <footer class="footer">
+            <div class="footer-wave-container">
+                <img class="wave" src="Images/wave.png" alt="Волна">
+            </div>
+            <p class="footer-text">© 2026 Machi Koro Wiki. Сделано с ❤️ сообществом</p>
+        </footer>
+    </div>
+    <script>
+        async function checkUserAuth() {
+            const res = await fetch('/api/auth/check');
+            const data = await res.json();
+            const container = document.getElementById('authButtons');
+
+            if (data.authorized) {
+                container.innerHTML = `
+                    <a href="#" class="yellow_btn logout-btn" id="logoutBtn">
+                        Выйти
+                    </a>
+                `;
+                
+                document.getElementById('logoutBtn').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    document.cookie = 'user_session=deleted; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT';
+                    window.location.reload();
+                });
+            } else {
+                container.innerHTML = `
+                    <a href="login.html" class="blue_btn">
+                        <img class="write-icon" src="Images/writeicon.png">
+                        Войти
+                    </a>
+                    <a href="register.html" class="yellow_btn">
+                        <img class="blue-icon" src="Images/blueicon.png">
+                        <img class="plus" src="Images/plus.png">
+                        Регистрация
+                    </a>
+                `;
+            }
+        }
+        checkUserAuth();
+    </script>
+    <script>
+        function performGlobalSearch() {
+            const query = document.getElementById('globalSearchInput').value;
+            if (query.trim()) {
+                window.location.href = `search.html?q=${encodeURIComponent(query)}`;
+            }
+        }
+    </script>
+</body>
+</html>

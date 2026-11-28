@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход в Админ-панель</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+    <div class="login-wrapper">
+        <div class="login-container">
+            <div class="form-header">
+                <img src="Images/cube.png" alt="Кубик">
+                <h1>Панель управления</h1>
+            </div>
+            <div id="errorMsg" class="error-msg">Неверный логин или пароль</div>
+            <form id="adminLoginForm">
+                <div class="input-group">
+                    <input type="text" id="username" placeholder="Логин" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="password" placeholder="Пароль" required>
+                </div>
+                <button type="submit" class="login-btn">Войти</button>
+            </form>
+            <a href="index.html" class="back-link">← Вернуться на сайт</a>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+            const errorMsg = document.getElementById('errorMsg');
+
+            const res = await fetch('/api/admin/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: `loginOrEmail=${encodeURIComponent(user)}&password=${encodeURIComponent(pass)}`
+            });
+
+            const data = await res.json();
+            if (data.success) {
+                document.cookie = 'admin_session=' + data.token + '; path=/';
+                window.location.href = '/admin.html';
+            } else {
+                errorMsg.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>

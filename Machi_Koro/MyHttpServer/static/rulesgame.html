@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Правила игры - Machi Koro Wiki</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/rulesgame.css">
+</head>
+<body>
+    <div class="page-content">
+        <header class="header">
+            <div class="header_logo">
+                <div class="left-header">
+                    <img class="cube" width="90" src="Images/cube.png" alt="Кубик">
+                    <img class="MachiKoroWikiLogo" width="300" src="Images/MachiKoroWiki2.png" alt="Machi Koro Wiki">
+                </div>
+            </div>
+            <div class="search">
+                <input type="text" id="globalSearchInput" placeholder="Поиск по вики...">
+                <button onclick="performGlobalSearch()"><img src="Images/search.png" alt="Поиск"></button>
+            </div>
+            <div class="right-logo" id="authButtons">
+            </div>
+        </header>
+
+        <div class="left-page">
+            <aside class="sidebar">
+                <nav class="menu">
+                    <a href="index.html" class="menu-item"><div class="icon-box"><img class="menu-icon" width="35" src="Images/house.png"></div>Главная</a>
+                    <a href="rulesgame.html" class="menu-item menu-item--active"><div class="icon-box"><img class="menu-icon" width="65" src="Images/book.png"></div>Правила игры</a>
+                    <details class="menu-dropdown">
+                        <summary class="menu-item">
+                            <div class="icon-box"><img class="menu-icon" width="50" src="Images/cardsblack.png"></div>Карточки
+                            <svg class="arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </summary>
+                        <div class="menu_submenu">
+                            <a href="cards.html"><div class="icon-box"><img class="Game_cards" width="35" src="Images/Cardsleft.png"></div>Игровые карты</a>
+                            <a href="extras.html"><div class="icon-box"><img class="Dop_cards" width="30" src="Images/monets.png"></div>Доп. элементы</a>
+                        </div>
+                    </details>
+                    <a href="history.html" class="menu-item"><div class="icon-box"><img class="menu-icon" width="40" src="Images/history.png"></div>История игры</a>
+                    <a href="strategies.html" class="menu-item"><div class="icon-box"><img class="menu-icon" width="70" src="Images/mozg.png"></div>Стратегии</a>
+                    <a href="faq.html" class="menu-item"><div class="icon-box"><img class="menu-icon" width="38" src="Images/quastion.png"></div>FAQ</a>
+                    <a href="feedback.html" class="menu-item"><div class="icon-box"><img class="menu-icon" width="38" src="Images/letter.png"></div>Обратная связь</a>
+                </nav>
+            </aside>
+            <main class="content">
+                <section class="rules-header">
+                    <h1>Правила игры Machi Koro</h1>
+                    <p>Полное руководство: как построить лучший<br>город и победить</p>
+                </section>
+
+                <div class="goal-container">
+                    <div class="goal-plaque">
+                        <img class="goal-plaque-img" src="Images/kybokicon.png" alt="Кубок">
+                        <h3>Цель игры</h3>
+                    </div>
+                    <div class="goal-main-content">
+                        <p>Стать самым успешным мэром<br>и первым построить все 4 достопримечательности<br>в своём городе.</p>
+                    </div>
+                    <img class="goal-big-img" src="Images/fonekybok.png" alt="Кубок">
+                </div>
+
+                <div class="prep-container">
+                    <div class="prep-plaque">
+                        <img class="prep-plaque-img" src="Images/greenicon.png" alt="Подготовка">
+                        <h3>Подготовка к игре</h3>
+                    </div>
+                    <div class="prep-content-wrap">
+                        <div class="prep-list">
+                            <div class="prep-item">
+                                <div class="step-circle">1</div>
+                                <img class="img-prep" src="Images/cash.png">
+                                <div class="prep-text"><h4>Стартовый капитал</h4><p>Каждый игрок получает 3 монеты из банка.</p></div>
+                            </div>
+                            <div class="prep-item">
+                                <div class="step-circle">2</div>
+                                <img class="img-prep" src="Images/cards.png">
+                                <div class="prep-text"><h4>Стартовые карты</h4><p>У каждого есть 2 обычные постройки (Пшеничное поле и Пекарня).</p></div>
+                            </div>
+                            <div class="prep-item">
+                                <div class="step-circle">3</div>
+                                <img class="img-prep" src="Images/tractor.png">
+                                <div class="prep-text"><h4>Достопримечательности</h4><p>4 карты лежат «вверх рубашкой» (неактивные).</p></div>
+                            </div>
+                            <div class="prep-item">
+                                <div class="step-circle">4</div>
+                                <img class="img-prep" src="Images/bank.png">
+                                <div class="prep-text"><h4>Банк</h4><p>Остальные монеты складываются в общий банк.</p></div>
+                            </div>
+                        </div>
+                        <img class="prep-img" src="Images/coinandcard.png" alt="Монеты и карты">
+                    </div>
+                </div>
+
+                <div class="turn-container">
+                    <div class="turn-plaque">
+                        <img class="turn-plaque-img" src="Images/lightblueicon.png" alt="Ход">
+                        <h3>Ход игрока</h3>
+                    </div>
+                    <div class="turn-steps">
+                        <div class="turn-step">
+                            <img class="turn-img1" src="Images/cubemini.png">
+                            <div class="turn-step-top"><div class="step-circle">1</div> <h4>Бросок кубика</h4></div>
+                            <p>Активный игрок бросает кубик.</p>
+                        </div>
+                        <div class="arrow-right">→</div>
+                        <div class="turn-step">
+                            <img class="turn-img2" src="Images/cash.png">
+                            <div class="turn-step-top"><div class="step-circle">2</div> <h4>Доходы</h4></div>
+                            <p>Срабатывают карты зданий, на которых выпало число.</p>
+                        </div>
+                        <div class="arrow-right">→</div>
+                        <div class="turn-step">
+                            <img class="turn-img3" src="Images/minihome.png">
+                            <div class="turn-step-top"><div class="step-circle">3</div> <h4>Строительство</h4></div>
+                            <p>Игрок покупает 1 карту или достопримечательность.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="activation-container">
+                    <div class="activation-plaque">
+                        <img class="activation-plaque-img" src="Images/purpleicon.png" alt="Активация">
+                        <h3>Порядок активации карт</h3>
+                    </div>
+                    <div class="activation-wrap">
+                        <img class="act-img" src="Images/pamatka.png" alt="Карты">
+                        <div class="act-list">
+                            <div class="act-item act-item-1">
+                                <div class="act-num" style="background: #ff6b6b;">1</div>
+                                <div class="act-text"><h4>Красные (Рестораны)</h4><p>Забирают деньги у других в пользу владельца.</p></div>
+                            </div>
+                            <div class="act-item act-item-2">
+                                <div class="act-num" style="background: #6bcb77;">2</div>
+                                <div class="act-text"><h4>Синие и Зелёные (Базовые постройки)</h4><p>Приносят доход из банка.</p></div>
+                            </div>
+                            <div class="act-item act-item-3">
+                                <div class="act-num" style="background: #b28dff;">3</div>
+                                <div class="act-text"><h4>Фиолетовые (Крупные предприятия)</h4><p>Срабатывают только у активного игрока.</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="types-container">
+                    <div class="types-plaque">
+                        <img class="types-plaque-img" src="Images/blueiconcircle.png" alt="Типы">
+                        <h3>Типы карт</h3>
+                    </div>
+                    <div class="types-grid">
+                        <div class="type-item type-blue">
+                            <img src="Images/pole.png"><h4>Синие<br><small>(Первичные)</small></h4>
+                            <p>• Срабатывают в любой ход.<br>• Доход из банка.</p>
+                        </div>
+                        <div class="type-item type-green">
+                            <img src="Images/redhouse.png"><h4>Зелёные<br><small>(Вторичные)</small></h4>
+                            <p>• Срабатывают только в ваш ход.<br>• Доход из банка.</p>
+                        </div>
+                        <div class="type-item type-red">
+                            <img src="Images/japan.png"><h4>Красные<br><small>(Атакующие)</small></h4>
+                            <p>• Срабатывают в чужой ход.<br>• Забирают монеты у бросившего.</p>
+                        </div>
+                        <div class="type-item type-purple">
+                            <img src="Images/stadion.png"><h4>Фиолетовые<br><small>(Особые)</small></h4>
+                            <p>• Срабатывают только в ваш ход.<br>• Уникальные бонусы.</p>
+                        </div>
+                        <div class="type-item type-orange">
+                            <img src="Images/cardsgreenhouse.png"><h4>Оранжевые<br><small>(Достопримечательности)</small></h4>
+                            <p>• Покупаются за большие деньги.<br>• Дают постоянные бонусы (Вокзал, Телебашня).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="money-container">
+                    <div class="money-plaque">
+                        <img class="money-plaque-img" src="Images/yellowicon.png" alt="Монеты">
+                        <h3>Монеты и компоненты</h3>
+                    </div>
+                    <div class="money-content-wrap">
+                        <div class="money-sub-box">
+                            <div class="money-sub-title">Монеты</div>
+                            <div class="money-list">
+                                <div class="money-coin money-coin1"><img src="Images/coin_1.png" alt="1">1</div>
+                                <div class="money-coin money-coin5"><img src="Images/coin_5.png" alt="5">5</div>
+                                <div class="money-coin money-coin10"><img src="Images/coin_10.png" alt="10">10</div>
+                                <div class="money-coin money-coin20"><img src="Images/coin_20.png" alt="20">20</div>
+                            </div>
+                        </div>
+                        <div class="money-sub-box">
+                            <div class="money-sub-title">Достопримечательности (неактивные)</div>
+                            <div class="start-cards-list">
+                                <div class="start-card">
+                                    <img src="Images/cards/port_return.png" alt="Порт">
+                                    <span>Порт</span>
+                                </div>
+                                <div class="start-card">
+                                    <img src="Images/cards/station_return.png" alt="Вокзал">
+                                    <span>Вокзал</span>
+                                </div>
+                                <div class="start-card">
+                                    <img src="Images/cards/tower_return.png" alt="Телебашня">
+                                    <span>Телебашня</span>
+                                </div>
+                                <div class="start-card">
+                                    <img src="Images/cards/center_return.png" alt="Торговый центр">
+                                    <span>Торговый центр</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="end-container">
+                    <div class="end-plaque">
+                        <img class="end-plaque-img" src="Images/orangeicon.png" alt="Конец">
+                        <h3>Конец игры</h3>
+                    </div>
+                    <img class="end-left-img" src="Images/kybok.png" alt="Кубок">
+                    <p class="end-text">Игра заканчивается сразу же, как только<br>один из игроков перевернёт (построит)<br>свою четвёртую достопримечательность.<br>Он объявляется победителем.</p>
+                    <img class="end-right-img" src="Images/city.png" alt="Город">
+                </div>
+
+            </main>
+        </div>
+        <footer class="footer">
+            <div class="footer-wave-container">
+                <img class="wave" src="Images/wave.png" alt="Волна">
+            </div>
+            <p class="footer-text">© 2026 Machi Koro Wiki. Сделано с ❤️ сообществом</p>
+        </footer>
+    </div>
+    <script>
+        async function checkUserAuth() {
+            const res = await fetch('/api/auth/check');
+            const data = await res.json();
+            const container = document.getElementById('authButtons');
+
+            if (data.authorized) {
+                container.innerHTML = `
+                        <a href="#" class="yellow_btn logout-btn" id="logoutBtn">
+                            Выйти
+                        </a>
+                    `;
+                document.getElementById('logoutBtn').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    document.cookie = 'user_session=deleted; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT';
+                    window.location.reload();
+                });
+            } else {
+                container.innerHTML = `
+                        <a href="login.html" class="blue_btn">
+                            <img class="write-icon" src="Images/writeicon.png">
+                            Войти
+                        </a>
+                        <a href="register.html" class="yellow_btn">
+                            <img class="blue-icon" src="Images/blueicon.png">
+                            <img class="plus" src="Images/plus.png">
+                            Регистрация
+                        </a>
+                    `;
+            }
+        }
+        checkUserAuth();
+    </script>
+    <script>
+        function performGlobalSearch() {
+            const query = document.getElementById('globalSearchInput').value;
+            if (query.trim()) {
+                window.location.href = `search.html?q=${encodeURIComponent(query)}`;
+            }
+        }
+    </script>
+</body>
+</html>

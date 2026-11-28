@@ -1,0 +1,218 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель - Карточки</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/admin_style.css">
+</head>
+<body>
+    <div class="page-content">
+        <header class="header">
+            <div class="header_logo">
+                <div class="left-header">
+                    <img width="70" src="Images/cube.png" alt="Кубик">
+                    <img width="230" src="Images/MachiKoroWiki2.png" alt="Machi Koro Wiki">
+                </div>
+            </div>
+
+            <div class="admin-title">Админ-панель</div>
+
+            <div class="right-logo">
+                <a href="/api/admin/logout" class="btn-logout-admin">Выйти</a>
+            </div>
+        </header>
+
+        <div class="left-page">
+            <aside class="sidebar">
+                <nav class="menu">
+                    <a href="admin.html" class="menu-item">
+                        <div class="icon-box"><img class="menu-icon" width="38" src="Images/letter.png"></div>
+                        Отзывы
+                    </a>
+                    <a href="admin_cards.html" class="menu-item menu-item--active">
+                        <div class="icon-box"><img class="menu-icon" width="38" src="Images/Cardsleft.png"></div>
+                        Карточки
+                    </a>
+                    <a href="admin_coins.html" class="menu-item">
+                        <div class="icon-box"><img class="menu-icon" width="38" src="Images/monets.png"></div>
+                        Монеты
+                    </a>
+                    <a href="admin_faq.html" class="menu-item">
+                        <div class="icon-box"><img class="menu-icon" width="38" src="Images/quastion.png"></div>
+                        Вопросы
+                    </a>
+                </nav>
+            </aside>
+
+            <main class="content">
+                <h1>Управление карточками</h1>
+                <button class="btn-add" onclick="openCardModal()">+ Добавить новую карточку</button>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Название</th>
+                            <th>Тип</th>
+                            <th>Цена</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cardsTable">
+                        <tr><td colspan="5" class="no-data">Загрузка...</td></tr>
+                    </tbody>
+                </table>
+            </main>
+        </div>
+
+        <footer class="footer">
+            <div class="footer-wave-container">
+                <img class="wave" src="Images/wave.png" alt="Волна">
+            </div>
+            <p class="footer-text">© 2026 Machi Koro Wiki. Админ-панель</p>
+        </footer>
+    </div>
+
+    <div id="cardModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeCardModal()">&times;</span>
+            <h2 id="modalTitle">Новая карточка</h2>
+            <form id="cardForm">
+                <input type="hidden" id="cardId">
+                <div class="input-group">
+                    <label>Название:</label>
+                    <input type="text" id="cardTitle" required>
+                </div>
+                <div class="input-group">
+                    <label>Тип (blue, green, red, purple, orange):</label>
+                    <input type="text" id="cardType" required>
+                </div>
+                <div class="input-group">
+                    <label>Название типа:</label>
+                    <input type="text" id="cardTypeName" required>
+                </div>
+                <div class="input-group">
+                    <label>Путь к лицевой стороне:</label>
+                    <input type="text" id="cardImage" required placeholder="Images/cards/field.png">
+                </div>
+                <div class="input-group">
+                    <label>Путь к обратной стороне:</label>
+                    <input type="text" id="cardBackImage" required placeholder="Images/cards/field_return.png">
+                </div>
+                <div class="input-group">
+                    <label>Цена:</label>
+                    <input type="number" id="cardCost" required>
+                </div>
+                <div class="input-group">
+                    <label>Эффект (WYSIWYG):</label>
+                    <div id="editor-container" style="height: 150px; background: white;"></div>
+                </div>
+                <button type="submit" class="btn-save">Сохранить</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
+    <script>
+        var quill = new Quill('#editor-container', {
+            theme: 'snow',
+            placeholder: 'Напишите эффект карточки...'
+        });
+
+        let allCards = [];
+
+        async function loadCards() {
+            const res = await fetch('/api/admin/cards');
+            allCards = await res.json();
+            const tbody = document.getElementById('cardsTable');
+
+            if (allCards.error) return window.location.href = 'admin_login.html';
+
+            tbody.innerHTML = allCards.length === 0
+                ? '<tr><td colspan="5" class="no-data">Карточек нет</td></tr>'
+                : allCards.map(c => `
+                        <tr>
+                            <td>${c.id}</td>
+                            <td>${c.title}</td>
+                            <td>${c.typename}</td>
+                            <td>${c.cost}</td>
+                            <td>
+                                <button class="btn-edit" onclick="editCard(${c.id})">Ред.</button>
+                                <button class="btn-delete" onclick="deleteCard(${c.id})">Удалить</button>
+                            </td>
+                        </tr>
+                    `).join('');
+        }
+
+        function openCardModal() {
+            document.getElementById('modalTitle').innerText = 'Новая карточка';
+            document.getElementById('cardForm').reset();
+            document.getElementById('cardId').value = '';
+            quill.root.innerHTML = '';
+            document.getElementById('cardModal').style.display = 'flex';
+        }
+
+        function closeCardModal() {
+            document.getElementById('cardModal').style.display = 'none';
+        }
+
+        function editCard(id) {
+            const card = allCards.find(c => c.id === id);
+            if (!card) return;
+
+            document.getElementById('modalTitle').innerText = 'Редактировать карточку';
+            document.getElementById('cardId').value = card.id;
+            document.getElementById('cardTitle').value = card.title;
+            document.getElementById('cardType').value = card.type;
+            document.getElementById('cardTypeName').value = card.typename;
+            document.getElementById('cardImage').value = card.imagepath;
+            document.getElementById('cardBackImage').value = card.backimage;
+            document.getElementById('cardCost').value = card.cost;
+            quill.root.innerHTML = card.effect;
+
+            document.getElementById('cardModal').style.display = 'flex';
+        }
+
+        async function deleteCard(id) {
+            if (!confirm('Удалить карточку?')) return;
+            await fetch(`/api/admin/card/delete?id=${id}`, { method: 'POST' });
+            loadCards();
+        }
+
+        document.getElementById('cardForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('cardId').value;
+            const effectHtml = quill.root.innerHTML;
+
+            const formData = new URLSearchParams();
+            formData.append('title', document.getElementById('cardTitle').value);
+            formData.append('type', document.getElementById('cardType').value);
+            formData.append('typename', document.getElementById('cardTypeName').value);
+            formData.append('imagepath', document.getElementById('cardImage').value);
+            formData.append('backimage', document.getElementById('cardBackImage').value);
+            formData.append('cost', document.getElementById('cardCost').value);
+            formData.append('effect', effectHtml);
+
+            let url = '/api/admin/card/add';
+            if (id) {
+                url = '/api/admin/card/update';
+                formData.append('id', id);
+            }
+
+            await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: formData.toString()
+            });
+
+            closeCardModal();
+            loadCards();
+        });
+
+        loadCards();
+    </script>
+</body>
+</html>

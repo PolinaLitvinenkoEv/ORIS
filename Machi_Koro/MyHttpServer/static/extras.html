@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дополнительные элементы - Machi Koro Wiki</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/extras.css">
+</head>
+<body>
+    <div class="page-content">
+        <header class="header">
+            <div class="header_logo">
+                <div class="left-header">
+                    <img class="cube" width="90" src="Images/cube.png" alt="Кубик">
+                    <img class="MachiKoroWikiLogo" width="300" src="Images/MachiKoroWiki2.png" alt="Machi Koro Wiki">
+                </div>
+            </div>
+            <div class="search">
+                <input type="text" id="globalSearchInput" placeholder="Поиск по вики...">
+                <button onclick="performGlobalSearch()"><img src="Images/search.png" alt="Поиск"></button>
+            </div>
+            <div class="right-logo" id="authButtons">
+            </div>
+        </header>
+
+        <div class="left-page">
+            <aside class="sidebar">
+                <nav class="menu">
+                    <a href="index.html" class="menu-item"><div class="icon-box"><img class="menu-icon" width="35" src="Images/house.png"></div>Главная</a>
+                    <a href="rulesgame.html" class="menu-item"><div class="icon-box"><img class="menu-icon" width="65" src="Images/book.png"></div>Правила игры</a>
+                    <details class="menu-dropdown" open>
+                        <summary class="menu-item menu-item--active">
+                            <div class="icon-box"><img class="menu-icon" width="50" src="Images/cardsblack.png"></div>Карточки
+                            <svg class="arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </summary>
+                        <div class="menu_submenu">
+                            <a href="cards.html"><div class="icon-box"><img class="Game_cards" width="35" src="Images/Cardsleft.png"></div>Игровые карты</a>
+                            <a href="extras.html" style="color: #4d96ff;"><div class="icon-box"><img class="Dop_cards" width="30" src="Images/monets.png"></div>Доп. элементы</a>
+                        </div>
+                    </details>
+                    <a href="history.html" class="menu-item"><div class="icon-box"><img class="menu-icon" width="40" src="Images/history.png"></div>История игры</a>
+                    <a href="strategies.html" class="menu-item"><div class="icon-box"><img class="menu-icon" width="70" src="Images/mozg.png"></div>Стратегии</a>
+                    <a href="faq.html" class="menu-item"><div class="icon-box"><img class="menu-icon" width="38" src="Images/quastion.png"></div>FAQ</a>
+                    <a href="feedback.html" class="menu-item"><div class="icon-box"><img class="menu-icon" width="38" src="Images/letter.png"></div>Обратная связь</a>
+                </nav>
+            </aside>
+
+            <main class="content">
+                <section class="extras-header">
+                    <h1>Дополнительные<br>элементы</h1>
+                    <p>Монеты и вспомогательные жетоны для игры.</p>
+                </section>
+
+                <div class="coins-row" id="coinsGrid">
+                </div>
+
+                <div class="extras-section">
+                    <img class="extras-img" src="Images/tractor.png" alt="Стройка">
+                    <div class="extras-info">
+                        <h2>Жетон поезда (Train Token)</h2>
+                        <p>Используется для отметки торговых путей или влияния в регионах. Помогает получать дополнительные монеты и стратегически контролировать игровое поле.<br />(Используются в дополнениях)</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <footer class="footer">
+            <div class="footer-wave-container">
+                <img class="wave" src="Images/wave.png" alt="Волна">
+            </div>
+            <p class="footer-text">© 2026 Machi Koro Wiki. Сделано с ❤️ сообществом</p>
+        </footer>
+    </div>
+
+    <div class="modal-overlay" id="coinModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+
+            <div class="flip-container" id="flipContainer" onclick="toggleCoinSide()">
+                <div class="flipper">
+                    <div class="front" id="modalFront">
+                        <img id="modalCoinFront" src="" alt="Лицевая сторона">
+                    </div>
+                    <div class="back">
+                        <img id="modalCoinBack" src="" alt="Обратная сторона">
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="modal-coin-title" id="modalCoinTitle"></h2>
+
+            <div class="modal-nav">
+                <button class="modal-nav-btn" onclick="toggleCoinSide()">Перевернуть</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const coinsGrid = document.getElementById('coinsGrid');
+        const modal = document.getElementById('coinModal');
+        const flipContainer = document.getElementById('flipContainer');
+        let allCoins = [];
+
+        async function fetchCoins() {
+            try {
+                const res = await fetch('/api/coins/list');
+                allCoins = await res.json();
+                renderCoins();
+            } catch (e) {
+                console.error("Ошибка загрузки монет", e);
+            }
+        }
+
+        function renderCoins() {
+            coinsGrid.innerHTML = '';
+
+            allCoins.forEach(coin => {
+                const coinEl = document.createElement('div');
+                coinEl.className = 'coin-item';
+                coinEl.onclick = () => openModal(coin);
+
+                coinEl.innerHTML = `
+                                <img src="${coin.frontimage}" alt="${coin.title}">
+                                <h3>${coin.title}</h3>
+                            `;
+                coinsGrid.appendChild(coinEl);
+            });
+        }
+
+        function openModal(coin) {
+            document.getElementById('modalCoinFront').src = coin.frontimage;
+            document.getElementById('modalCoinBack').src = coin.backimage;
+            document.getElementById('modalCoinTitle').innerText = coin.title;
+
+            flipContainer.classList.remove('flipped');
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+        }
+
+        function toggleCoinSide() {
+            flipContainer.classList.toggle('flipped');
+        }
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        fetchCoins();
+    </script>
+    <script>
+        async function checkUserAuth() {
+            const res = await fetch('/api/auth/check');
+            const data = await res.json();
+            const container = document.getElementById('authButtons');
+
+            if (data.authorized) {
+                container.innerHTML = `
+                        <a href="#" class="yellow_btn logout-btn" id="logoutBtn">
+                            Выйти
+                        </a>
+                    `;
+                document.getElementById('logoutBtn').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    document.cookie = 'user_session=deleted; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT';
+                    window.location.reload();
+                });
+            } else {
+                container.innerHTML = `
+                        <a href="login.html" class="blue_btn">
+                            <img class="write-icon" src="Images/writeicon.png">
+                            Войти
+                        </a>
+                        <a href="register.html" class="yellow_btn">
+                            <img class="blue-icon" src="Images/blueicon.png">
+                            <img class="plus" src="Images/plus.png">
+                            Регистрация
+                        </a>
+                    `;
+            }
+        }
+        checkUserAuth();
+    </script>
+    <script>
+        function performGlobalSearch() {
+            const query = document.getElementById('globalSearchInput').value;
+            if (query.trim()) {
+                window.location.href = `search.html?q=${encodeURIComponent(query)}`;
+            }
+        }
+    </script>
+</body>
+</html>

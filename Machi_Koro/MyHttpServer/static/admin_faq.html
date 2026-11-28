@@ -1,0 +1,160 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель - Вопросы</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/admin_style.css">
+</head>
+<body>
+    <div class="page-content">
+        <header class="header">
+            <div class="header_logo">
+                <div class="left-header">
+                    <img width="70" src="Images/cube.png" alt="Кубик">
+                    <img width="230" src="Images/MachiKoroWiki2.png" alt="Machi Koro Wiki">
+                </div>
+            </div>
+            <div class="admin-title">Админ-панель</div>
+            <div class="right-logo">
+                <a href="/api/admin/logout" class="btn-logout-admin">Выйти</a>
+            </div>
+        </header>
+
+        <div class="left-page">
+            <aside class="sidebar">
+                <nav class="menu">
+                    <a href="admin.html" class="menu-item">
+                        <div class="icon-box"><img class="menu-icon" width="38" src="Images/letter.png"></div>Отзывы
+                    </a>
+                    <a href="admin_cards.html" class="menu-item">
+                        <div class="icon-box"><img class="menu-icon" width="38" src="Images/Cardsleft.png"></div>Карточки
+                    </a>
+                    <a href="admin_coins.html" class="menu-item">
+                        <div class="icon-box"><img class="menu-icon" width="38" src="Images/monets.png"></div>Монеты
+                    </a>
+                    <a href="admin_faq.html" class="menu-item menu-item--active">
+                        <div class="icon-box"><img class="menu-icon" width="38" src="Images/quastion.png"></div>Вопросы
+                    </a>
+                </nav>
+            </aside>
+
+            <main class="content">
+                <h1>Вопросы из FAQ</h1>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Имя</th>
+                            <th>Вопрос</th>
+                            <th>Ответ</th>
+                            <th>Дата</th>
+                            <th>Действие</th>
+                        </tr>
+                    </thead>
+                    <tbody id="questionsTable">
+                        <tr><td colspan="6" class="no-data">Загрузка...</td></tr>
+                    </tbody>
+                </table>
+            </main>
+        </div>
+
+        <footer class="footer">
+            <div class="footer-wave-container">
+                <img class="wave" src="Images/wave.png" alt="Волна">
+            </div>
+            <p class="footer-text">© 2026 Machi Koro Wiki. Админ-панель</p>
+        </footer>
+    </div>
+
+    <div id="answerModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeAnswerModal()">&times;</span>
+            <h2>Ответ на вопрос</h2>
+            <form id="answerForm">
+                <input type="hidden" id="answerId">
+                <div class="input-group">
+                    <label>Вопрос пользователя:</label>
+                    <p id="questionText" style="background: #f0f4f8; padding: 10px; border-radius: 8px; margin-bottom: 15px; font-size: 14px;"></p>
+                </div>
+                <div class="input-group">
+                    <label>Ваш ответ:</label>
+                    <textarea id="answerText" required style="width: 100%; padding: 12px; border: 2px solid #e0e8f0; border-radius: 10px; font-family: inherit; height: 100px; resize: vertical;"></textarea>
+                </div>
+                <button type="submit" class="btn-save">Отправить ответ</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let allQuestions = [];
+
+        async function loadQuestions() {
+            const res = await fetch('/api/admin/questions');
+            allQuestions = await res.json();
+            const tbody = document.getElementById('questionsTable');
+
+            if (allQuestions.error) return window.location.href = 'admin_login.html';
+
+            tbody.innerHTML = allQuestions.length === 0
+                ? '<tr><td colspan="6" class="no-data">Вопросов нет</td></tr>'
+                : allQuestions.map(q => `
+                        <tr>
+                            <td>${q.id}</td>
+                            <td>${q.username}</td>
+                            <td>${q.message}</td>
+                            <td>${q.answer ? '<span style="color: green;">Да</span>' : '<span style="color: red;">Нет</span>'}</td>
+                            <td>${new Date(q.createdat).toLocaleString('ru-RU')}</td>
+                            <td>
+                                <button class="btn-edit" onclick="openAnswerModal(${q.id})">Ответить</button>
+                                <button class="btn-delete" onclick="deleteQuestion(${q.id})">Удалить</button>
+                            </td>
+                        </tr>
+                    `).join('');
+        }
+
+        function openAnswerModal(id) {
+            const q = allQuestions.find(x => x.id === id);
+            if (!q) return;
+
+            document.getElementById('answerId').value = q.id;
+            document.getElementById('questionText').innerText = q.message;
+            document.getElementById('answerText').value = q.answer || '';
+
+            document.getElementById('answerModal').style.display = 'flex';
+        }
+
+        function closeAnswerModal() {
+            document.getElementById('answerModal').style.display = 'none';
+        }
+
+        async function deleteQuestion(id) {
+            if (!confirm('Удалить вопрос?')) return;
+            await fetch(`/api/admin/question/delete?id=${id}`, { method: 'POST' });
+            loadQuestions();
+        }
+
+        document.getElementById('answerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('answerId').value;
+            const answer = document.getElementById('answerText').value;
+
+            const formData = new URLSearchParams();
+            formData.append('id', id);
+            formData.append('answer', answer);
+
+            await fetch('/api/admin/question/answer', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: formData.toString()
+            });
+
+            closeAnswerModal();
+            loadQuestions();
+        });
+
+        loadQuestions();
+    </script>
+</body>
+</html>

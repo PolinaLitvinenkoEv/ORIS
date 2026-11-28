@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Все карточки - Machi Koro Wiki</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/cards.css">
+</head>
+<body>
+    <div class="page-content">
+        <header class="header">
+            <div class="header_logo">
+                <div class="left-header">
+                    <img class="cube" width="90" src="Images/cube.png" alt="Кубик">
+                    <img class="MachiKoroWikiLogo" width="300" src="Images/MachiKoroWiki2.png" alt="Machi Koro Wiki">
+                </div>
+            </div>
+            <div class="search">
+                <input type="text" id="globalSearchInput" placeholder="Поиск по вики...">
+                <button onclick="performGlobalSearch()"><img src="Images/search.png" alt="Поиск"></button>
+            </div>
+            <div class="right-logo" id="authButtons">
+            </div>
+        </header>
+
+        <div class="left-page">
+            <aside class="sidebar">
+                <nav class="menu">
+                    <a href="index.html" class="menu-item"><div class="icon-box"><img class="menu-icon" width="35" src="Images/house.png"></div>Главная</a>
+                    <a href="rulesgame.html" class="menu-item"><div class="icon-box"><img class="menu-icon" width="65" src="Images/book.png"></div>Правила игры</a>
+                    <details class="menu-dropdown" open>
+                        <summary class="menu-item menu-item--active">
+                            <div class="icon-box"><img class="menu-icon" width="50" src="Images/cardsblack.png"></div>Карточки
+                            <svg class="arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </summary>
+                        <div class="menu_submenu">
+                            <a href="cards.html" style="color: #4d96ff;"><div class="icon-box"><img class="Game_cards" width="35" src="Images/Cardsleft.png"></div>Игровые карты</a>
+                            <a href="extras.html"><div class="icon-box"><img class="Dop_cards" width="30" src="Images/monets.png"></div>Доп. элементы</a>
+                        </div>
+                    </details>
+                    <a href="history.html" class="menu-item"><div class="icon-box"><img class="menu-icon" width="40" src="Images/history.png"></div>История игры</a>
+                    <a href="strategies.html" class="menu-item"><div class="icon-box"><img class="menu-icon" width="70" src="Images/mozg.png"></div>Стратегии</a>
+                    <a href="faq.html" class="menu-item"><div class="icon-box"><img class="menu-icon" width="38" src="Images/quastion.png"></div>FAQ</a>
+                    <a href="feedback.html" class="menu-item"><div class="icon-box"><img class="menu-icon" width="38" src="Images/letter.png"></div>Обратная связь</a>
+                </nav>
+            </aside>
+
+            <main class="content">
+                <section class="cards-header">
+                    <h1>Все карточки<br>Machi Koro</h1>
+                    <p>Полный список карт для вашего города.</p>
+                </section>
+
+                <div class="filter-bar">
+                    <button class="filter-btn active" data-filter="all">Все</button>
+                    <button class="filter-btn" data-filter="blue"><div class="filter-dot" style="background: #4d96ff;"></div>Синие</button>
+                    <button class="filter-btn" data-filter="green"><div class="filter-dot" style="background: #6bcb77;"></div>Зелёные</button>
+                    <button class="filter-btn" data-filter="red"><div class="filter-dot" style="background: #ff6b6b;"></div>Красные</button>
+                    <button class="filter-btn" data-filter="purple"><div class="filter-dot" style="background: #b28dff;"></div>Фиолетовые</button>
+                    <button class="filter-btn" data-filter="orange"><div class="filter-dot" style="background: #ffb84d;"></div>Оранжевые</button>
+                </div>
+
+                <div class="search-cards">
+                    <img src="Images/search.png" alt="Поиск" style="width: 30px; height: auto; margin-right: 10px; opacity: 0.5;">
+                    <input type="text" id="cardSearch" placeholder="Найти карту...">
+                </div>
+
+                <div class="cards-grid" id="cardsGrid"></div>
+                <div class="pagination" id="pagination"></div>
+            </main>
+        </div>
+
+        <footer class="footer">
+            <div class="footer-wave-container">
+                <img class="wave" src="Images/wave.png" alt="Волна">
+            </div>
+            <p class="footer-text">© 2026 Machi Koro Wiki. Сделано с ❤️ сообществом</p>
+        </footer>
+    </div>
+
+    <div class="modal-overlay" id="cardModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+
+            <div class="modal-left">
+                <div class="modal-nav" onclick="toggleCardSide()">&lt;</div>
+
+                <div class="flip-container" id="flipContainer" onclick="toggleCardSide()">
+                    <div class="flipper">
+                        <div class="front" id="modalFront">
+                            <img id="modalCardImg" src="" alt="Карта">
+                        </div>
+                        <div class="back">
+                            <img id="modalCardBack" src="" alt="Обратная сторона">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-nav" onclick="toggleCardSide()">&gt;</div>
+            </div>
+
+            <div class="modal-right">
+                <div class="modal-info-row">
+                    <span class="info-label">Цена:</span>
+                    <div class="info-value">
+                        <span id="modalCardCostText"></span>
+                        <img src="Images/goldcoin.png" alt="Монета" class="coin-icon">
+                    </div>
+                </div>
+                <div class="modal-info-row">
+                    <span class="info-label">Эффект:</span>
+                    <div class="info-value" id="modalCardEffect"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        let currentPage = 1;
+        const itemsPerPage = 8;
+        let currentFilter = 'all';
+        let searchQuery = '';
+        let allCards = [];
+        const cardsGrid = document.getElementById('cardsGrid');
+        const pagination = document.getElementById('pagination');
+        const searchInput = document.getElementById('cardSearch');
+        const modal = document.getElementById('cardModal');
+        const flipContainer = document.getElementById('flipContainer');
+
+        async function fetchCards() {
+            const res = await fetch('/api/cards/list');
+            allCards = await res.json();
+            renderCards();
+        }
+
+        function renderCards() {
+            const filtered = allCards.filter(card => {
+                const matchType = currentFilter === 'all' || card.type === currentFilter;
+                const matchSearch = card.title.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchType && matchSearch;
+            });
+
+            const totalPages = Math.ceil(filtered.length / itemsPerPage);
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const paginatedCards = filtered.slice(startIndex, endIndex);
+
+            cardsGrid.innerHTML = '';
+
+            if (paginatedCards.length === 0) {
+                cardsGrid.innerHTML = '<p style="grid-column: span 4; text-align: center; font-weight: 800; color: #5c7c9c; padding: 40px;">Ничего не найдено</p>';
+            } else {
+                paginatedCards.forEach(card => {
+                    const cardEl = document.createElement('div');
+                    cardEl.className = 'card-item';
+                    cardEl.onclick = () => openModal(card);
+
+                    let tagClass = 'blue';
+                    if (card.type === 'green') tagClass = 'green';
+                    if (card.type === 'red') tagClass = 'red';
+                    if (card.type === 'purple') tagClass = 'purple';
+                    if (card.type === 'orange') tagClass = 'orange';
+
+                    cardEl.innerHTML = `
+                                            <div class="card-tag ${tagClass}">${card.typename}</div>
+                                            <img src="${card.imagepath}" alt="${card.title}">
+                                            <h3>${card.title}</h3>
+                                            <div class="cost"><img src="Images/goldcoin.png" alt="Монета"> ${card.cost}</div>
+                                            <button class="btn-more">Подробнее →</button>
+                                        `;
+                    cardsGrid.appendChild(cardEl);
+                });
+            }
+
+            renderPagination(totalPages);
+        }
+
+        function renderPagination(totalPages) {
+            pagination.innerHTML = '';
+            if (totalPages <= 1) return;
+
+            const prevBtn = document.createElement('button');
+            prevBtn.className = `page-btn ${currentPage === 1 ? 'disabled' : ''}`;
+            prevBtn.innerHTML = '&lt;';
+            prevBtn.onclick = () => {
+                if (currentPage > 1) {
+                    currentPage--;
+                    renderCards();
+                }
+            };
+            pagination.appendChild(prevBtn);
+
+            for (let i = 1; i <= totalPages; i++) {
+                const btn = document.createElement('button');
+                btn.className = `page-btn ${currentPage === i ? 'active' : ''}`;
+                btn.innerText = i;
+                btn.onclick = () => {
+                    currentPage = i;
+                    renderCards();
+                };
+                pagination.appendChild(btn);
+            }
+
+            const nextBtn = document.createElement('button');
+            nextBtn.className = `page-btn ${currentPage === totalPages ? 'disabled' : ''}`;
+            nextBtn.innerHTML = '&gt;';
+            nextBtn.onclick = () => {
+                if (currentPage < totalPages) {
+                    currentPage++;
+                    renderCards();
+                }
+            };
+            pagination.appendChild(nextBtn);
+        }
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                e.currentTarget.classList.add('active');
+                currentFilter = e.currentTarget.dataset.filter;
+                currentPage = 1;
+                renderCards();
+            });
+        });
+
+        searchInput.addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            currentPage = 1;
+            renderCards();
+        });
+
+        function openModal(card) {
+            document.getElementById('modalCardImg').src = card.imagepath;
+            document.getElementById('modalCardBack').src = card.backimage;
+            document.getElementById('modalCardCostText').innerText = card.cost;
+            document.getElementById('modalCardEffect').innerHTML = card.effect;
+
+            flipContainer.classList.remove('flipped');
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+        }
+
+        function toggleCardSide() {
+            flipContainer.classList.toggle('flipped');
+        }
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        fetchCards();
+    </script>
+    <script>
+        async function checkUserAuth() {
+            const res = await fetch('/api/auth/check');
+            const data = await res.json();
+            const container = document.getElementById('authButtons');
+
+            if (data.authorized) {
+                container.innerHTML = `
+                        <a href="#" class="yellow_btn logout-btn" id="logoutBtn">
+                            Выйти
+                        </a>
+                    `;
+                document.getElementById('logoutBtn').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    document.cookie = 'user_session=deleted; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT';
+                    window.location.reload();
+                });
+            } else {
+                container.innerHTML = `
+                        <a href="login.html" class="blue_btn">
+                            <img class="write-icon" src="Images/writeicon.png">
+                            Войти
+                        </a>
+                        <a href="register.html" class="yellow_btn">
+                            <img class="blue-icon" src="Images/blueicon.png">
+                            <img class="plus" src="Images/plus.png">
+                            Регистрация
+                        </a>
+                    `;
+            }
+        }
+        checkUserAuth();
+    </script>
+    <script>
+        function performGlobalSearch() {
+            const query = document.getElementById('globalSearchInput').value;
+            if (query.trim()) {
+                window.location.href = `search.html?q=${encodeURIComponent(query)}`;
+            }
+        }
+    </script>
+</body>
+</html>

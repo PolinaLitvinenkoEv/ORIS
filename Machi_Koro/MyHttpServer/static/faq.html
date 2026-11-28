@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/faq.css">
+</head>
+<body>
+    <div class="page-content">
+        <header class="header">
+            <div class="header_logo">
+                <div class="left-header">
+                    <img class="cube" width="90" src="Images/cube.png" alt="Кубик">
+                    <img class="MachiKoroWikiLogo" width="300" src="Images/MachiKoroWiki2.png" alt="Machi Koro Wiki">
+                </div>
+            </div>
+            <div class="search">
+                <input type="text" id="globalSearchInput" placeholder="Поиск по вики...">
+                <button onclick="performGlobalSearch()"><img src="Images/search.png" alt="Поиск"></button>
+            </div>
+            <div class="right-logo" id="authButtons">
+            </div>
+        </header>
+
+        <div class="left-page">
+            <aside class="sidebar">
+                <nav class="menu">
+                    <a href="index.html" class="menu-item"><div class="icon-box"><img class="menu-icon" width="35" src="Images/house.png"></div>Главная</a>
+                    <a href="rulesgame.html" class="menu-item"><div class="icon-box"><img class="menu-icon" width="65" src="Images/book.png"></div>Правила игры</a>
+                    <details class="menu-dropdown">
+                        <summary class="menu-item">
+                            <div class="icon-box"><img class="menu-icon" width="50" src="Images/cardsblack.png"></div>Карточки
+                            <svg class="arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </summary>
+                        <div class="menu_submenu">
+                            <a href="cards.html"><div class="icon-box"><img class="Game_cards" width="35" src="Images/Cardsleft.png"></div>Игровые карты</a>
+                            <a href="extras.html"><div class="icon-box"><img class="Dop_cards" width="30" src="Images/monets.png"></div>Доп. элементы</a>
+                        </div>
+                    </details>
+                    <a href="history.html" class="menu-item"><div class="icon-box"><img class="menu-icon" width="40" src="Images/history.png"></div>История игры</a>
+                    <a href="strategies.html" class="menu-item"><div class="icon-box"><img class="menu-icon" width="70" src="Images/mozg.png"></div>Стратегии</a>
+                    <a href="faq.html" class="menu-item menu-item--active"><div class="icon-box"><img class="menu-icon" width="38" src="Images/quastion.png"></div>FAQ</a>
+                    <a href="feedback.html" class="menu-item"><div class="icon-box"><img class="menu-icon" width="38" src="Images/letter.png"></div>Обратная связь</a>
+                </nav>
+            </aside>
+
+            <main class="content">
+                <section class="faq-header">
+                    <h1>Часто задаваемые<br>вопросы</h1>
+                    <p>Здесь вы найдёте ответы на самые популярные вопросы о Machi Koro.</p>
+                </section>
+                <div class="faq-wrapper">
+                    <div class="faq-list">
+                        <details class="faq-item">
+                            <summary class="faq-question">
+                                <img src="Images/iconpersonblue.png" alt="Игроки">
+                                Сколько игроков может играть?
+                                <svg class="faq-arrow" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9" fill="none" stroke="currentColor" stroke-width="2"></polyline></svg>
+                            </summary>
+                            <div class="faq-answer">
+                                В базовую версию игры Machi Koro могут играть от 2 до 4 человек.
+                            </div>
+                        </details>
+
+                        <details class="faq-item">
+                            <summary class="faq-question">
+                                <img src="Images/iconwatch.png" alt="Время">
+                                Сколько длится партия?
+                                <svg class="faq-arrow" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9" fill="none" stroke="currentColor" stroke-width="2"></polyline></svg>
+                            </summary>
+                            <div class="faq-answer">
+                                Одна партия обычно занимает от 30 до 45 минут. Время зависит от количества игроков и их стратегий.
+                            </div>
+                        </details>
+
+                        <details class="faq-item">
+                            <summary class="faq-question">
+                                <img src="Images/iconpersonblue.png" alt="Игроки">
+                                Можно ли играть вдвоём?
+                                <svg class="faq-arrow" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9" fill="none" stroke="currentColor" stroke-width="2"></polyline></svg>
+                            </summary>
+                            <div class="faq-answer">
+                                Да, игра рассчитана на 2–4 игроков, поэтому вдвоём играть можно.
+                            </div>
+                        </details>
+
+                        <details class="faq-item">
+                            <summary class="faq-question">
+                                <img src="Images/iconcardplus.png" alt="Дополнения">
+                                Какие есть дополнения?
+                                <svg class="faq-arrow" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9" fill="none" stroke="currentColor" stroke-width="2"></polyline></svg>
+                            </summary>
+                            <div class="faq-answer">
+                                Самые популярные дополнения — «Harbor Expansion» и «Millionaire's Row». Они добавляют новые карты и механики.
+                            </div>
+                        </details>
+
+                        <details class="faq-item">
+                            <summary class="faq-question">
+                                <img src="Images/iconcubeblue.png" alt="Кубок">
+                                Как определяется победитель?
+                                <svg class="faq-arrow" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9" fill="none" stroke="currentColor" stroke-width="2"></polyline></svg>
+                            </summary>
+                            <div class="faq-answer">
+                                Побеждает тот, кто первым построит все 4 достопримечательности в своём городе.
+                            </div>
+                        </details>
+
+                        <details class="faq-item">
+                            <summary class="faq-question">
+                                <img src="Images/iconvint.png" alt="Возраст">
+                                Есть ли возрастные ограничения?
+                                <svg class="faq-arrow" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9" fill="none" stroke="currentColor" stroke-width="2"></polyline></svg>
+                            </summary>
+                            <div class="faq-answer">
+                                Официальный возрастной рейтинг игры — 10+. Она подходит для семейного досуга.
+                            </div>
+                        </details>
+
+                        <details class="faq-item">
+                            <summary class="faq-question">
+                                <img src="Images/iconstar.png" alt="Звезда">
+                                Где купить игру?
+                                <svg class="faq-arrow" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9" fill="none" stroke="currentColor" stroke-width="2"></polyline></svg>
+                            </summary>
+                            <div class="faq-answer">
+                                Игру можно приобрести в магазинах настольных игр, а также на маркетплейсах (Ozon, Wildberries, Steam для цифровой версии).
+                            </div>
+                        </details>
+                    </div>
+                </div>
+                <div class="faq-contact">
+                    <div class="faq-contact-header">
+                        <img src="Images/mail.png" alt="Почта">
+                        <span>Не нашли ответ?<br><p class="faq-contact-subtitle">Напишите нам — мы поможем!</p></span>
+                    </div>
+
+                    <div class="faq-contact-body">
+                        <img class="faq-contact-img" src="Images/cubewithheart.png" alt="Кубик">
+
+                        <form class="faq-form" id="faqForm">
+                            <div class="faq-input-wrapper">
+                                <img class="faq-name" src="Images/iconpeople.png" alt="Имя">
+                                <input type="text" id="faqName" class="faq-form-input" placeholder="Ваше имя" required>
+                            </div>
+                            <div class="faq-input-wrapper">
+                                <img class="faq-email" src="Images/iconletter.png" alt="Email">
+                                <input type="email" id="faqEmail" class="faq-form-input" placeholder="Email" required>
+                            </div>
+                            <div class="faq-input-wrapper">
+                                <img class="faq-message" src="Images/iconchat.png" alt="Сообщение">
+                                <textarea id="faqMessage" class="faq-form-input faq-textarea" placeholder="Ваше сообщение..." required></textarea>
+                            </div>
+                            <button type="submit" class="faq-submit-btn">
+                                Отправить
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <footer class="footer">
+            <div class="footer-wave-container">
+                <img class="wave" src="Images/wave.png" alt="Волна">
+            </div>
+            <p class="footer-text">© 2026 Machi Koro Wiki. Сделано с ❤️ сообществом</p>
+        </footer>
+    </div>
+    <script>
+        document.getElementById('faqForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('faqName').value;
+            const email = document.getElementById('faqEmail').value;
+            const message = document.getElementById('faqMessage').value;
+
+            const formData = new URLSearchParams();
+            formData.append('name', name);
+            formData.append('email', email);
+            formData.append('message', message);
+
+            const res = await fetch('/api/faq/send', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: formData.toString()
+            });
+
+            if (res.ok) {
+                alert('Спасибо! Ваш вопрос отправлен.');
+                document.getElementById('faqForm').reset();
+            } else {
+                alert('Ошибка при отправке.');
+            }
+        });
+    </script>
+    <script>
+        async function checkUserAuth() {
+            const res = await fetch('/api/auth/check');
+            const data = await res.json();
+            const container = document.getElementById('authButtons');
+
+            if (data.authorized) {
+                container.innerHTML = `
+                        <a href="#" class="yellow_btn logout-btn" id="logoutBtn">
+                            Выйти
+                        </a>
+                    `;
+                document.getElementById('logoutBtn').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    document.cookie = 'user_session=deleted; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT';
+                    window.location.reload();
+                });
+            } else {
+                container.innerHTML = `
+                        <a href="login.html" class="blue_btn">
+                            <img class="write-icon" src="Images/writeicon.png">
+                            Войти
+                        </a>
+                        <a href="register.html" class="yellow_btn">
+                            <img class="blue-icon" src="Images/blueicon.png">
+                            <img class="plus" src="Images/plus.png">
+                            Регистрация
+                        </a>
+                    `;
+            }
+        }
+        checkUserAuth();
+    </script>
+    <script>
+        function performGlobalSearch() {
+            const query = document.getElementById('globalSearchInput').value;
+            if (query.trim()) {
+                window.location.href = `search.html?q=${encodeURIComponent(query)}`;
+            }
+        }
+    </script>
+</body>
+</html>

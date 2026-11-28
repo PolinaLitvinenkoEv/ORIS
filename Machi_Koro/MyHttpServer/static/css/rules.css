@@ -1,0 +1,83 @@
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-image: url('../Images/midbackground.png'); 
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            color: #1a3b5c;
+            display: flex;
+            justify-content: center;
+            align-items: center;     
+            padding: 50px 20px;
+        }
+        .rules-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 50px 70px;
+            width: 100%;
+            max-width: 800px;
+            box-shadow: 0 10px 30px rgba(26, 59, 92, 0.15);
+        }
+        h1 {
+            font-size: 32px;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .date {
+            text-align: center;
+            color: #a0b3c6;
+            font-size: 14px;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+        h2 {
+            font-size: 20px;
+            font-weight: 800;
+            margin-top: 25px;
+            margin-bottom: 10px;
+            color: #4d96ff; 
+        }
+        p {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            font-weight: 600;
+            color: #333;
+        }
+        .back-btn {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px; 
+            width: 100%;
+            max-width: 350px; 
+            margin: 40px auto 0;
+            padding: 15px;
+            border-radius: 30px;
+            background: #4d96ff;
+            color: #fff;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 800;
+            box-shadow: 0 5px 0 #2e6bcc, 0 8px 10px rgba(0,0,0,0.15);
+            transition: all 0.1s ease;
+        }
+        .back-btn:active {
+            transform: translateY(5px);
+            box-shadow: 0 0 0 #2e6bcc, 0 2px 5px rgba(0,0,0,0.15);
+        }
+        .back-arrow {
+            height: 24px; 
+            width: auto;
+            object-fit: contain;
+        }
+        .back-arrow {
+            height: 24px;
+            width: auto;
+            object-fit: contain;
+            filter: brightness(0) invert(1); 
+        }

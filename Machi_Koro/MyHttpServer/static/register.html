@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация - Machi Koro Wiki</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/register.css">
+</head>
+<body>
+    <img class="bg-sign" src="Images/tablet.png" alt="Machi Koro Table">
+
+    <div class="top-nav">
+        <div class="logo-area">
+            <img class="logo-icon" src="Images/cube.png" alt="Кубик">
+            <img class="logo-text" src="Images/MachiKoroWiki2.png" alt="Machi Koro Wiki">
+        </div>
+        <a href="index.html" class="home-btn">
+            <img src="Images/homewhite.png" alt="Дом"> На главную
+        </a>
+    </div>
+
+    <div class="login-container">
+
+        <div class="form-header">
+            <img src="Images/cube.png" alt="Кубик">
+            <h1>Создать аккаунт</h1>
+        </div>
+
+        <form id="registerForm">
+            <div class="input-group">
+                <img class="input-icon" src="Images/iconpeople.png" alt="Пользователь">
+                <input type="text" id="regUsername" placeholder="Имя" required>
+            </div>
+            <div class="input-group">
+                <img class="input-icon3" src="Images/iconletter.png" alt="Email" onerror="this.style.display='none'">
+                <input type="email" id="regEmail" placeholder="Email" required>
+            </div>
+            <div class="input-group">
+                <img class="input-icon2" src="Images/zamokblue.png" alt="Замок">
+                <input type="password" id="regPassword" placeholder="Пароль" required>
+                <img class="eye-icon" src="Images/open.png" alt="Показать пароль" onclick="togglePassword('regPassword', this)">
+            </div>
+            <div class="input-group">
+                <img class="input-icon2" src="Images/zamokblue.png" alt="Замок">
+                <input type="password" id="regConfirmPassword" placeholder="Повторите пароль" required>
+                <img class="eye-icon" src="Images/open.png" alt="Показать пароль" onclick="togglePassword('regConfirmPassword', this)">
+            </div>
+            <label class="checkbox-container">
+                <input type="checkbox" name="agree" required>
+                <span class="checkmark-svg">
+                    <svg viewBox="0 0 24 24">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                </span>
+                Я согласен с <a href="rules.html" class="rules-link">правилами</a>
+            </label>
+            <button type="submit" class="login-btn">Зарегистрироваться</button>
+        </form>
+
+        <div class="divider">
+            <span>или</span>
+        </div>
+
+        <div class="bottom-links">
+            <span>Уже есть аккаунт?</span>
+            <a href="login.html">Войти</a>
+        </div>
+
+    </div>
+
+    <script>
+        function togglePassword(inputId, icon) {
+            const input = document.getElementById(inputId);
+            const type = input.getAttribute('type') === 'password' ? 'text' : 'password';
+            input.setAttribute('type', type);
+
+            if (type === 'text') {
+                icon.src = 'Images/close.png';
+            } else {
+                icon.src = 'Images/open.png';
+            }
+        }
+
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('regUsername').value;
+            const password = document.getElementById('regPassword').value;
+            const email = document.getElementById('regEmail').value;
+            const confirm = document.getElementById('regConfirmPassword').value;
+
+            if (password !== confirm) {
+                alert('Пароли не совпадают!');
+                return;
+            }
+
+            const res = await fetch('/api/auth/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: `username=${encodeURIComponent(username)}&email=${encodeURIComponent(email)}&password=${encodeURIComponent(password)}`
+            });
+
+            const data = await res.json();
+            if (data.success) {
+                alert('Регистрация успешна! Теперь войдите.');
+                window.location.href = 'login.html';
+            } else {
+                alert(data.message);
+            }
+        });
+    </script>
+</body>
+</html>

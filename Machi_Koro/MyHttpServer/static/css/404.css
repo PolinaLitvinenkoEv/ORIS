@@ -1,0 +1,84 @@
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Nunito', sans-serif;
+            color: #1a3b5c;
+            line-height: 1.5;
+            background-image: url('../Images/midbackground.png');
+            background-position: center 10%;
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-color: #e6f4ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+        .error-container {
+            background: #ffffff;
+            border-radius: 30px;
+            padding: 50px 60px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(26, 59, 92, 0.15);
+            max-width: 700px;
+            width: 90%;
+            position: relative;
+            z-index: 10;
+        }
+        .error-code {
+            font-size: 120px;
+            font-weight: 900;
+            color: #4d96ff;
+            line-height: 1;
+            margin-bottom: 10px;
+            text-shadow: 0 5px 0 #2e6bcc, 0 8px 15px rgba(0,0,0,0.2);
+        }
+        .error-title {
+            font-size: 32px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            color: #1a3b5c;
+        }
+        .error-desc {
+            font-size: 18px;
+            color: #5c7c9c;
+            font-weight: 600;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        .error-image {
+            width: 200px;
+            margin-bottom: 30px;
+            object-fit: contain;
+        }
+        
+        .btn-home {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #fcd849;
+            color: #fff;
+            font-weight: 900;
+            font-size: 20px;
+            padding: 10px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            margin-left: 15px;
+            box-shadow: 0 6px 0 #d1a918, 0 8px 15px rgba(0,0,0,0.15);
+            transition: all 0.1s ease;
+        }
+        .btn-home:active {
+            transform: translateY(6px);
+            box-shadow: 0 0 0 #d1a918, 0 2px 5px rgba(0,0,0,0.15);
+        }
+        .btn-home img {
+            width: 60px;
+            margin-top: -5px;
+            margin-right: -5px;
+        }

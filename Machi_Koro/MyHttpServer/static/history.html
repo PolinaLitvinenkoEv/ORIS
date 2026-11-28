@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>История игры - Machi Koro Wiki</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/history.css">
+</head>
+<body>
+    <div class="page-content">
+        <header class="header">
+            <div class="header_logo">
+                <div class="left-header">
+                    <img class="cube" width="90" src="Images/cube.png" alt="Кубик">
+                    <img class="MachiKoroWikiLogo" width="300" src="Images/MachiKoroWiki2.png" alt="Machi Koro Wiki">
+                </div>
+            </div>
+            <div class="search">
+                <input type="text" id="globalSearchInput" placeholder="Поиск по вики...">
+                <button onclick="performGlobalSearch()"><img src="Images/search.png" alt="Поиск"></button>
+            </div>
+            <div class="right-logo" id="authButtons">
+            </div>
+        </header>
+
+        <div class="left-page">
+            <aside class="sidebar">
+                <nav class="menu">
+                    <a href="index.html" class="menu-item"><div class="icon-box"><img class="menu-icon" width="35" src="Images/house.png"></div>Главная</a>
+                    <a href="rulesgame.html" class="menu-item"><div class="icon-box"><img class="menu-icon" width="65" src="Images/book.png"></div>Правила игры</a>
+                    <details class="menu-dropdown">
+                        <summary class="menu-item">
+                            <div class="icon-box"><img class="menu-icon" width="50" src="Images/cardsblack.png"></div>Карточки
+                            <svg class="arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </summary>
+                        <div class="menu_submenu">
+                            <a href="cards.html"><div class="icon-box"><img class="Game_cards" width="35" src="Images/Cardsleft.png"></div>Игровые карты</a>
+                            <a href="extras.html"><div class="icon-box"><img class="Dop_cards" width="30" src="Images/monets.png"></div>Доп. элементы</a>
+                        </div>
+                    </details>
+                    <a href="history.html" class="menu-item menu-item--active"><div class="icon-box"><img class="menu-icon" width="40" src="Images/history.png"></div>История игры</a>
+                    <a href="strategies.html" class="menu-item"><div class="icon-box"><img class="menu-icon" width="70" src="Images/mozg.png"></div>Стратегии</a>
+                    <a href="faq.html" class="menu-item"><div class="icon-box"><img class="menu-icon" width="38" src="Images/quastion.png"></div>FAQ</a>
+                    <a href="feedback.html" class="menu-item"><div class="icon-box"><img class="menu-icon" width="38" src="Images/letter.png"></div>Обратная связь</a>
+                </nav>
+            </aside>
+
+            <main class="content">
+                <section class="history-header">
+                    <h1>История<br>Machi Koro</h1>
+                    <p>От настольной игры до всемирной любви.</p>
+                </section>
+
+                <section class="about-section">
+                    <div class="about-text">
+                        <h2><img src="Images/booknews.png" width="60" alt="Книга"> Об игре</h2>
+                        <p>Machi Koro — это увлекательная настольная игра про развитие собственного города, где всё решает удача и правильная стратегия. Игроки бросают кубики, получают ресурсы, строят здания и зарабатывают деньги, чтобы стать самым успешным мэром города.</p>
+                        <p>Игра была создана японским дизайнером и геймдизайнером Масао Суганама (Masao Suganuma) и впервые выпущена в 2012 году издательством Grounding Inc. </p>
+                    </div>
+                    <div class="author-card">
+                        <img class="author-photo" src="Images/MasaoS.jpg" alt="Автор игры">
+                        <div class="author-info">
+                            <h3>Автор игры</h3>
+                            <h3>Масао Суганама</h3>
+                            <p>Японский геймдизайнер, известный своими простыми, но глубоко продуманными играми. Machi Koro — его самая известная работа, которая принесла ему мировую популярность.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="timeline-section">
+                    <h2><img src="Images/calendarblue.png" width="60" alt="Таймлайн"> Таймлайн</h2>
+                    <div class="timeline-wrap">
+
+                        <div class="timeline-row">
+                            <div class="timeline-card">
+                                <div class="timeline-plaque">
+                                    <img src="Images/calendarblue.png" alt="2012">
+                                    <span>2012</span>
+                                </div>
+                                <div class="timeline-text">
+                                    <h3>Создание игры</h3>
+                                    <p>Масао Суганама выпускает Machi Koro<br>в Японии через свою компанию Grounding Inc.</p>
+                                </div>
+                                <div class="timeline-img-box">
+                                    <img src="Images/creatinggame.png" alt="2012">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="timeline-row">
+                            <div class="timeline-card">
+                                <div class="timeline-plaque">
+                                    <img src="Images/calendargreen.png" alt="2013">
+                                    <span>2013</span>
+                                </div>
+                                <div class="timeline-text">
+                                    <h3>Первый тираж</h3>
+                                    <p>Игра становится популярной в Японии.<br>Выходит первый тираж, который быстро раскупают.</p>
+                                </div>
+                                <div class="timeline-img-box">
+                                    <img src="Images/tiraz.png" alt="2013">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="timeline-row">
+                            <div class="timeline-card">
+                                <div class="timeline-plaque">
+                                    <img src="Images/calendarred.png" alt="2015">
+                                    <span>2015</span>
+                                </div>
+                                <div class="timeline-text">
+                                    <h3>Международный релиз</h3>
+                                    <p>Игра выходит за пределы Японии и издаётся<br>в США и Европе. Начинается мировое признание.</p>
+                                </div>
+                                <div class="timeline-img-box relis">
+                                    <img src="Images/relis.png" alt="2015">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="timeline-row">
+                            <div class="timeline-card">
+                                <div class="timeline-plaque">
+                                    <img src="Images/calendarpurple.png" alt="2018">
+                                    <span>2018</span>
+                                </div>
+                                <div class="timeline-text">
+                                    <h3>Дополнения</h3>
+                                    <p>Выходят первые дополнения, расширяющие<br>игровой мир Machi Koro.</p>
+                                </div>
+                                <div class="timeline-img-box">
+                                    <img src="Images/moregames.png" alt="2018">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="timeline-row">
+                            <div class="timeline-card">
+                                <div class="timeline-plaque">
+                                    <img src="Images/calendaryellow.png" alt="2020">
+                                    <span>2020</span>
+                                </div>
+                                <div class="timeline-text">
+                                    <h3>Миллионный тираж</h3>
+                                    <p>Общий тираж игры по всему миру превышает<br>1 000 000 экземпляров!</p>
+                                </div>
+                                <div class="timeline-img-box million">
+                                    <img src="Images/million.png" alt="2020">
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <section class="expansions-section">
+                    <h2><img src="Images/iconplus.png" width="50" alt="Плюс"> Дополнения</h2>
+                    <div class="expansions-grid">
+
+                        <div class="expansion-card blue">
+                            <img src="Images/MachiKoroHarbor.png" alt="Harbor">
+                            <div class="expansion-text blue">
+                                <h4>Harbor</h4>
+                                <span>2012</span>
+                                <p>Добавляет портовые здания, новые стратегии и больше возможностей для развития города.</p>
+                            </div>
+                        </div>
+
+                        <div class="expansion-card orange">
+                            <img src="Images/MachiKoroRow.png" alt="Millionaire's Row">
+                            <div class="expansion-text orange">
+                                <h4>Millionaire's Row</h4>
+                                <span>2015</span>
+                                <p>Вводит элитные районы, новые здания и ещё больше способов заработать монеты.</p>
+                            </div>
+                        </div>
+
+                        <div class="expansion-card purple">
+                            <img src="Images/BrightLight.png" alt="Bright Lights, Big City">
+                            <div class="expansion-text purple">
+                                <h4>Bright Lights, Big City</h4>
+                                <span>2016</span>
+                                <p>Новое развлечение, уникальные здания и ещё больше веселья в вашем городе.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <section class="facts-section">
+                    <h2><img src="Images/lamp.png" width="60" alt="Лампочка"> Интересные факты</h2>
+                    <div class="facts-grid">
+                        <div class="fact-card">
+                            <img src="Images/cubemini.png" alt="Кубик">
+                            <p>Игра была создана за 3 месяца. Масао Суганама разработал Machi Koro в рекордно короткие сроки.</p>
+                        </div>
+                        <div class="fact-card">
+                            <img src="Images/earht.png" alt="Языки">
+                            <p>Сейчас игра переведена на 20+ языков. Machi Koro любят по всему миру!</p>
+                        </div>
+                        <div class="fact-card">
+                            <img src="Images/groupplayers.png" alt="Игроки">
+                            <p>Игра подходит для 2–4 игроков. Идеальный выбор для семьи и друзей.</p>
+                        </div>
+                        <div class="fact-card">
+                            <img src="Images/heart.png" alt="Популярность">
+                            <p>Machi Koro — одна из самых популярных семейных игр. Её выбирают миллионы игроков по всему миру.</p>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <footer class="footer">
+            <div class="footer-wave-container">
+                <img class="wave" src="Images/wave.png" alt="Волна">
+            </div>
+            <p class="footer-text">© 2026 Machi Koro Wiki. Сделано с ❤️ сообществом</p>
+        </footer>
+    </div>
+    <script>
+        async function checkUserAuth() {
+            const res = await fetch('/api/auth/check');
+            const data = await res.json();
+            const container = document.getElementById('authButtons');
+
+            if (data.authorized) {
+                container.innerHTML = `
+                        <a href="#" class="yellow_btn logout-btn" id="logoutBtn">
+                            Выйти
+                        </a>
+                    `;
+                document.getElementById('logoutBtn').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    document.cookie = 'user_session=deleted; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT';
+                    window.location.reload();
+                });
+            } else {
+                container.innerHTML = `
+                        <a href="login.html" class="blue_btn">
+                            <img class="write-icon" src="Images/writeicon.png">
+                            Войти
+                        </a>
+                        <a href="register.html" class="yellow_btn">
+                            <img class="blue-icon" src="Images/blueicon.png">
+                            <img class="plus" src="Images/plus.png">
+                            Регистрация
+                        </a>
+                    `;
+            }
+        }
+        checkUserAuth();
+    </script>
+    <script>
+        function performGlobalSearch() {
+            const query = document.getElementById('globalSearchInput').value;
+            if (query.trim()) {
+                window.location.href = `search.html?q=${encodeURIComponent(query)}`;
+            }
+        }
+    </script>
+</body>
+</html>

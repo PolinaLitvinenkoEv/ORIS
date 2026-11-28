@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель - Отзывы</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/admin_style.css">
+</head>
+<body>
+    <div class="page-content">
+        <header class="header">
+            <div class="header_logo">
+                <div class="left-header">
+                    <img width="70" src="Images/cube.png" alt="Кубик">
+                    <img width="230" src="Images/MachiKoroWiki2.png" alt="Machi Koro Wiki">
+                </div>
+            </div>
+
+            <div class="admin-title">Админ-панель</div>
+
+            <div class="right-logo">
+                <a href="/api/admin/logout" class="btn-logout-admin">Выйти</a>
+            </div>
+        </header>
+
+        <div class="left-page">
+            <aside class="sidebar">
+                <nav class="menu">
+                    <a href="admin.html" class="menu-item menu-item--active">
+                        <div class="icon-box"><img class="menu-icon" width="38" src="Images/letter.png"></div>
+                        Отзывы
+                    </a>
+                    <a href="admin_cards.html" class="menu-item">
+                        <div class="icon-box"><img class="menu-icon" width="38" src="Images/Cardsleft.png"></div>
+                        Карточки
+                    </a>
+                    <a href="admin_coins.html" class="menu-item">
+                        <div class="icon-box"><img class="menu-icon" width="38" src="Images/monets.png"></div>
+                        Монеты
+                    </a>
+                    <a href="admin_faq.html" class="menu-item">
+                        <div class="icon-box"><img class="menu-icon" width="38" src="Images/quastion.png"></div>
+                        Вопросы
+                    </a>
+                </nav>
+            </aside>
+
+            <main class="content">
+                <h1>Управление отзывами</h1>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Имя</th>
+                            <th>Email</th>
+                            <th>Тема</th>
+                            <th>Сообщение</th>
+                            <th>Дата</th>
+                            <th>Действие</th>
+                        </tr>
+                    </thead>
+                    <tbody id="feedbackTable">
+                        <tr><td colspan="7" class="no-data">Загрузка...</td></tr>
+                    </tbody>
+                </table>
+            </main>
+        </div>
+
+        <footer class="footer">
+            <div class="footer-wave-container">
+                <img class="wave" src="Images/wave.png" alt="Волна">
+            </div>
+            <p class="footer-text">© 2026 Machi Koro Wiki. Админ-панель</p>
+        </footer>
+    </div>
+
+    <script>
+        async function loadFeedbacks() {
+            const res = await fetch('/api/admin/feedbacks');
+            const data = await res.json();
+            const tbody = document.getElementById('feedbackTable');
+
+            if (data.error) return window.location.href = 'admin_login.html';
+
+            tbody.innerHTML = data.length === 0
+                ? '<tr><td colspan="7" class="no-data">Отзывов нет</td></tr>'
+                : data.map(fb => `
+                        <tr>
+                            <td>${fb.id}</td>
+                            <td>${fb.username}</td>
+                            <td>${fb.email}</td>
+                            <td>${fb.subject}</td>
+                            <td>${fb.message}</td>
+                            <td>${new Date(fb.createdat).toLocaleString('ru-RU')}</td>
+                            <td><button class="btn-delete" onclick="deleteFeedback(${fb.id})">Удалить</button></td>
+                        </tr>
+                    `).join('');
+        }
+
+        async function deleteFeedback(id) {
+            if (!confirm('Удалить отзыв?')) return;
+            await fetch(`/api/admin/feedback/delete?id=${id}`, { method: 'POST' });
+            loadFeedbacks();
+        }
+
+        loadFeedbacks();
+    </script>
+</body>
+</html>

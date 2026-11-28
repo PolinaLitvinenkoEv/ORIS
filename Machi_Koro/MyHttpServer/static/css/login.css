@@ -1,0 +1,236 @@
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-image: url('../Images/midbackground.png'); 
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            color: #1a3b5c;
+            position: relative;
+            margin: 0;
+        }
+        .bg-sign {
+            position: absolute;
+            left: 40px;       
+            bottom: 4%;    
+            width: 300px;   
+            z-index: -1;    
+        }
+        .top-nav {
+            position: absolute;
+            top: 7px;
+            left: 40px;
+            right: 2%; 
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .logo-icon {
+            width: 110px;
+        }
+        .logo-text {
+            width: 400px;
+        }
+        .home-btn {
+            display: flex;
+            align-items: center;
+            gap: 0px;
+            background: #4d96ff;
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 25px;
+            margin-left: -10px;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: 800;
+            box-shadow: 0 5px 0 #2e6bcc, 0 8px 10px rgba(0,0,0,0.2);
+            transition: all 0.1s ease;
+        }
+        .home-btn:active {
+            transform: translateY(5px);
+            box-shadow: 0 0 0 #2e6bcc, 0 2px 5px rgba(0,0,0,0.2);
+        }
+        .home-btn img {
+            height: 35px;
+        }
+        .login-container {
+            background: #ffffff;
+            border-radius: 30px;
+            padding: 40px 60px; 
+            width: 100%;
+            max-width: 700px; 
+            box-shadow: 0 10px 30px rgba(26, 59, 92, 0.15);
+            position: absolute;
+            right: 2%;       
+            top: 47%;        
+            transform: translateY(-40%);
+        }
+        .form-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            margin-left: -35px;
+        }
+        .form-header img {
+            width: 80px;
+        }
+        .form-header h1 {
+            font-size: 60px;
+            font-weight: 900;
+            color: #1a3b5c;
+        }
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+         .input-group input {
+            width: 100%;
+            padding: 15px 20px 15px 50px; 
+            border: 2px solid #e0e8f0;
+            border-radius: 12px;
+            font-size: 16px;
+            font-family: inherit;
+            color: #1a3b5c;
+            outline: none;
+            background: #f8fbff;
+            transition: 0.2s;
+        }
+        .input-group input:focus {
+            border-color: #4d96ff;
+            background: #ffffff;
+        }
+        .input-group img {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: 0.6;
+        }
+        .input-icon {
+            left: 8px;  
+            height: 30px; 
+        }
+        .input-icon2 {
+            left: 5px;  
+            height: 33px; 
+        }
+        .eye-icon {
+            right: 15px; 
+            height: 28px; 
+            cursor: pointer;
+            z-index: 10;
+        }
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start; 
+            gap: 8px; 
+            margin-bottom: 25px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 15px;
+            user-select: none;
+            padding: 0; 
+        }
+        .checkbox-container input {
+            display: none;
+        }
+        .checkmark-svg {
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            border: 2px solid #4d96ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: transparent;
+            transition: 0.2s;
+            flex-shrink: 0; 
+        }
+        .checkmark-svg svg {
+            width: 14px;
+            height: 14px;
+            fill: none;
+            stroke: #fff;
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            display: none; 
+        }
+         .checkbox-container input:checked + .checkmark-svg {
+            background: #4d96ff;
+        }
+        .checkbox-container input:checked + .checkmark-svg svg {
+            display: block;
+        }
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 30px;
+            background: #fcd849;
+            color: #1a3b5c;
+            font-size: 24px;
+            font-weight: 900;
+            font-family: inherit;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #d1a918, 0 8px 15px rgba(0,0,0,0.15);
+            transition: all 0.1s ease;
+            margin-bottom: 30px;
+        }
+        .login-btn:active {
+            transform: translateY(6px);
+            box-shadow: 0 0 0 #d1a918, 0 2px 5px rgba(0,0,0,0.15);
+        }
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: #a0b3c6;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 2px solid #e0e8f0;
+        }
+        .divider span {
+            padding: 0 15px;
+            font-size: 16px;
+        }
+        .bottom-links {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 10px;
+        }
+        .bottom-links a {
+            color: #4d96ff;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 16px;
+            transition: 0.2s;
+        }
+        .bottom-links a:hover {
+            color: #1a3b5c;
+        }
+        .bottom-divider {
+            width: 2px;
+            height: 20px;
+            margin-left: -28px;
+            background: #e0e8f0;
+        }

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Machi Koro Wiki</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+    <div class="page-content">
+        <header class="header">
+            <div class="header_logo">
+                <div class="left-header">
+                    <img class="cube" width=90 src="Images/cube.png">
+                    <img class="MachiKoroWikiLogo" width=300 src="Images/MachiKoroWiki2.png">
+                </div>
+            </div>
+            <div class="search">
+                <input type="text" id="globalSearchInput" placeholder="Поиск по вики...">
+                <button onclick="performGlobalSearch()"><img src="Images/search.png" alt="Поиск"></button>
+            </div>
+            <div class="right-logo" id="authButtons">
+            </div>
+
+        </header>
+
+        <div class="left-page">
+            <aside class="sidebar">
+                <nav class="menu">
+                    <a href="index.html" class="menu-item menu-item--active">
+                        <div class="icon-box"><img class="menu-icon" width="35" src="Images/house.png"></div>
+                        Главная
+                    </a>
+                    <a href="rulesgame.html" class="menu-item">
+                        <div class="icon-box">
+                            <img class="menu-icon" width="65" src="Images/book.png">
+                        </div>
+                        Правила игры
+                    </a>
+                    <details class="menu-dropdown">
+                        <summary class="menu-item">
+                            <div class="icon-box"><img class="menu-icon" width="50" src="Images/cardsblack.png"></div>
+                            Карточки
+                            <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </summary>
+                        <div class="menu_submenu">
+                            <a href="cards.html">
+                                <div class="icon-box"><img class="Game_cards" width="35" src="Images/Cardsleft.png"></div>
+                                Игровые карты
+                            </a>
+                            <a href="extras.html">
+                                <div class="icon-box"><img class="Dop_cards" width=30 src="Images/monets.png"></div>
+                                Доп. элементы
+                            </a>
+                        </div>
+                    </details>
+                    <a href="history.html" class="menu-item">
+                        <div class="icon-box"><img class="menu-icon" width="40" src="Images/history.png"></div>
+                        История игры
+                    </a>
+                    <a href="strategies.html" class="menu-item">
+                        <div class="icon-box"><img class="menu-icon" width="70" src="Images/mozg.png"></div>
+                        Стратегии
+                    </a>
+                    <a href="faq.html" class="menu-item">
+                        <div class="icon-box"><img class="menu-icon" width="38" src="Images/quastion.png"></div>
+                        FAQ
+                    </a>
+                    <a href="feedback.html" class="menu-item">
+                        <div class="icon-box"><img class="menu-icon" width="38" src="Images/letter.png"></div>
+                        Обратная связь
+                    </a>
+                </nav>
+            </aside>
+            <main class="content">
+                <section class="hero">
+                    <div class="hero__content">
+                        <img class="Welcome-machi" src="Images/MachiKoroWiki.png">
+                        <p class="hero-desc">Machi Koro — это увлекательная настольная игра<br>про развитие собственного города,<br>где всё решает удача и правильная стратегия!</p>
+                    </div>
+                </section>
+                <section class="section">
+                    <div class="section-title-wrapper">
+                        <div style="width: 30;">
+                            <img class="title-icon" src="Images/lamp.png" alt="Идея">
+                        </div>
+                        <h2>Что такое Мачи Коро?</h2>
+                    </div>
+                    <div class="features">
+                        <div class="feature-card">
+                            <img class="feature-icon" src="Images/cubeblue.png" alt="Кубик">
+                            <h3>Бросай кубик</h3>
+                            <p>Каждый ход приносит новые возможности.</p>
+                        </div>
+                        <div class="feature-card">
+                            <img class="feature-icon" src="Images/housegreen.png" alt="Дом">
+                            <h3>Строй город</h3>
+                            <p>Покупай карты и развивай свой город.</p>
+                        </div>
+                        <div class="feature-card">
+                            <img class="feature-icon" src="Images/kybokyellow.png" alt="Кубок">
+                            <h3>Побеждай</h3>
+                            <p>Стань самым успешным мэром!</p>
+                        </div>
+                    </div>
+                </section>
+                <section class="section">
+                    <div class="section-title-wrapper">
+                        <img class="title-icon" src="Images/threecards.png" alt="Карточки">
+                        <h2>Типы карточек</h2>
+                    </div>
+                    <div class="card-types">
+                        <div class="type-card blue">
+                            <img class="type-icon" src="Images/pole.png" alt="Синие">
+                            <h3>Синие<br><small>(первичные)</small></h3>
+                            <p>Приносят доход только вам.</p>
+                            <a href="cards.html" class="btn-small">Смотреть все →</a>
+                        </div>
+                        <div class="type-card green">
+                            <img class="type-icon" src="Images/redhouse.png" alt="Зелёные">
+                            <h3>Зелёные<br><small>(вторичные)</small></h3>
+                            <p>Приносят доход вам и другим.</p>
+                            <a href="cards.html" class="btn-small">Смотреть все →</a>
+                        </div>
+                        <div class="type-card red">
+                            <img class="type-icon" src="Images/japan.png" alt="Красные">
+                            <h3>Красные<br><small>(атакующие)</small></h3>
+                            <p>Забирают монеты у других.</p>
+                            <a href="cards.html" style="cursor: pointer;" class="btn-small">Смотреть все →</a>
+                        </div>
+                        <div class="type-card purple">
+                            <img class="type-icon" src="Images/stadion.png" alt="Фиолетовые">
+                            <h3>Фиолетовые<br><small>(особые)</small></h3>
+                            <p>Уникальные здания.</p>
+                            <a href="cards.html" class="btn-small">Смотреть все →</a>
+                        </div>
+                        <div class="type-card orange">
+                            <img class="type-icon" src="Images/cardsgreenhouse.png" alt="Оранжевые">
+                            <h3>Оранжевые<br><small>(достопримечательности)</small></h3>
+                            <p>Ваша цель победы, дают бонусы.</p>
+                            <a href="cards.html" class="btn-small">Смотреть все →</a>
+                        </div>
+                    </div>
+                </section>
+                <section class="section">
+                    <div class="section-title-wrapper">
+                        <img class="title-icon" src="Images/loud.png" alt="Новости">
+                        <h2>Новости</h2>
+                    </div>
+                    <div class="news">
+                        <div class="news-card">
+                            <img class="news-icon" width="70" src="Images/cube.png" alt="Новость 1">
+                            <div class="news-content">
+                                <h4>Раздел "Правила игры" обновлён</h4>
+                                <span>12 мая 2026</span>
+                            </div>
+                        </div>
+                        <div class="news-card">
+                            <img class="news-icon" width="60" src="Images/booknews.png" alt="Новость 2">
+                            <div class="news-content">
+                                <h4>Добавлен полный список карт<br>с описанием их эффектов</h4>
+                                <span>5 апреля 2026</span>
+                            </div>
+                        </div>
+                        <div class="news-card">
+                            <img class="news-icon" width="120" src="Images/builings.png" alt="Новость 3">
+                            <div class="news-content">
+                                <h4>Открыт раздел «Стратегии». Полезные советы для победы!</h4>
+                                <span>18 марта 2026</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+        <footer class="footer">
+            <div class="footer-wave-container">
+                <img class="wave" src="Images/wave.png" alt="Волна">
+            </div>
+            <p class="footer-text">© 2026 Machi Koro Wiki. Сделано с ❤️ сообществом</p>
+        </footer>
+    </div>
+    <script>
+        async function checkUserAuth() {
+            const res = await fetch('/api/auth/check');
+            const data = await res.json();
+            const container = document.getElementById('authButtons');
+
+            if (data.authorized) {
+                container.innerHTML = `
+                    <a href="#" class="yellow_btn logout-btn" id="logoutBtn">
+                        Выйти
+                    </a>
+                `;
+           
+                document.getElementById('logoutBtn').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    document.cookie = 'user_session=deleted; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT';
+                    window.location.reload();
+                });
+            } else {
+                container.innerHTML = `
+                        <a href="login.html" class="blue_btn">
+                            <img class="write-icon" src="Images/writeicon.png">
+                            Войти
+                        </a>
+                        <a href="register.html" class="yellow_btn">
+                            <img class="blue-icon" src="Images/blueicon.png">
+                            <img class="plus" src="Images/plus.png">
+                            Регистрация
+                        </a>
+                    `;
+            }
+        }
+        checkUserAuth();
+    </script>
+    <script>
+        function performGlobalSearch() {
+            const query = document.getElementById('globalSearchInput').value;
+            if (query.trim()) {
+                window.location.href = `search.html?q=${encodeURIComponent(query)}`;
+            }
+        }
+    </script>
+</body>
+</html>
