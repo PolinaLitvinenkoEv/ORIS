@@ -1,4 +1,4 @@
 ﻿{
     "Prefixes": [ "http://127.0.0.1:8888/" ],
-    "ConnectionString": "Host=localhost;Database=MachiKoro;Username=postgres;Password=Polina300398"
+    "ConnectionString": "Host=localhost;Database=MachiKoro;Username=postgres;Password=Password"
 }
