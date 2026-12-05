@@ -1,0 +1,94 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель - Статистика</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/admin_style.css">
+</head>
+<body>
+    <div class="page-content">
+        <header class="header">
+            <div class="header_logo">
+                <div class="left-header">
+                    <img width="70" src="/Images/cube.png" alt="Кубик">
+                    <img width="230" src="/Images/MachiKoroWiki2.png" alt="Machi Koro Wiki">
+                </div>
+            </div>
+
+            <div class="admin-title">Админ-панель</div>
+
+            <div class="right-logo">
+                <a href="/api/admin/logout" class="btn-logout-admin">Выйти</a>
+            </div>
+        </header>
+
+        <div class="left-page">
+            <aside class="sidebar">
+                <nav class="menu">
+                    <a href="/admin.html" class="menu-item">
+                        <div class="icon-box"><img class="menu-icon" width="38" src="/Images/letter.png"></div>
+                        Отзывы
+                    </a>
+                    <a href="/admin_cards.html" class="menu-item">
+                        <div class="icon-box"><img class="menu-icon" width="38" src="/Images/Cardsleft.png"></div>
+                        Карточки
+                    </a>
+                    <a href="/admin_coins.html" class="menu-item">
+                        <div class="icon-box"><img class="menu-icon" width="38" src="/Images/monets.png"></div>
+                        Монеты
+                    </a>
+                    <a href="/admin_faq.html" class="menu-item">
+                        <div class="icon-box"><img class="menu-icon" width="38" src="/Images/quastion.png"></div>
+                        Вопросы
+                    </a>
+                    <a href="/admin/stats" class="menu-item menu-item--active">
+                        <div class="icon-box"><img class="menu-icon" width="65" src="/Images/mozg.png"></div>
+                        Статистика
+                    </a>
+                </nav>
+            </aside>
+
+            <main class="content">
+                <h1>Статистика базы данных</h1>
+
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 30px;">
+
+                    <div style="background: #f0f4f8; padding: 30px; border-radius: 15px; border: 2px solid #dae5f0; text-align: center;">
+                        <img src="/Images/Cardsleft.png" width="50" style="margin-bottom: 10px;">
+                        <h2 style="font-size: 18px; color: #5c7c9c; margin-bottom: 10px;">Карточки</h2>
+                        <p style="font-size: 36px; font-weight: 900; color: #4d96ff;">${CardsCount}</p>
+                    </div>
+
+                    <div style="background: #f0f4f8; padding: 30px; border-radius: 15px; border: 2px solid #dae5f0; text-align: center;">
+                        <img src="/Images/letter.png" width="50" style="margin-bottom: 10px;">
+                        <h2 style="font-size: 18px; color: #5c7c9c; margin-bottom: 10px;">Отзывы</h2>
+                        <p style="font-size: 36px; font-weight: 900; color: #6bcb77;">${FeedbacksCount}</p>
+                    </div>
+
+                    <div style="background: #f0f4f8; padding: 30px; border-radius: 15px; border: 2px solid #dae5f0; text-align: center;">
+                        <img src="/Images/quastion.png" width="50" style="margin-bottom: 10px;">
+                        <h2 style="font-size: 18px; color: #5c7c9c; margin-bottom: 10px;">Вопросы</h2>
+                        <p style="font-size: 36px; font-weight: 900; color: #ff6b6b;">${QuestionsCount}</p>
+                    </div>
+
+                    <div style="background: #f0f4f8; padding: 30px; border-radius: 15px; border: 2px solid #dae5f0; text-align: center;">
+                        <img src="/Images/iconpeopleblack.png" width="60" style="margin-bottom: 10px; margin-top:-2px;">
+                        <h2 style="font-size: 18px; color: #5c7c9c; margin-bottom: 10px;">Пользователи</h2>
+                        <p style="font-size: 36px; font-weight: 900; color: #b28dff;">${UsersCount}</p>
+                    </div>
+
+                </div>
+            </main>
+        </div>
+
+        <footer class="footer">
+            <div class="footer-wave-container">
+                <img class="wave" src="/Images/wave.png" alt="Волна">
+            </div>
+            <p class="footer-text">© 2026 Machi Koro Wiki. Админ-панель</p>
+        </footer>
+    </div>
+</body>
+</html>

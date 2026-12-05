@@ -191,11 +191,11 @@
 
             if (data.authorized) {
                 container.innerHTML = `
-                    <a href="#" class="yellow_btn logout-btn" id="logoutBtn">
-                        Выйти
-                    </a>
-                `;
-           
+                        <a href="#" class="yellow_btn logout-btn" id="logoutBtn">
+                            Выйти
+                        </a>
+                    `;
+
                 document.getElementById('logoutBtn').addEventListener('click', (e) => {
                     e.preventDefault();
                     document.cookie = 'user_session=deleted; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT';
@@ -203,16 +203,16 @@
                 });
             } else {
                 container.innerHTML = `
-                        <a href="login.html" class="blue_btn">
-                            <img class="write-icon" src="Images/writeicon.png">
-                            Войти
-                        </a>
-                        <a href="register.html" class="yellow_btn">
-                            <img class="blue-icon" src="Images/blueicon.png">
-                            <img class="plus" src="Images/plus.png">
-                            Регистрация
-                        </a>
-                    `;
+                            <a href="login.html" class="blue_btn">
+                                <img class="write-icon" src="Images/writeicon.png">
+                                Войти
+                            </a>
+                            <a href="register.html" class="yellow_btn">
+                                <img class="blue-icon" src="Images/blueicon.png">
+                                <img class="plus" src="Images/plus.png">
+                                Регистрация
+                            </a>
+                        `;
             }
         }
         checkUserAuth();

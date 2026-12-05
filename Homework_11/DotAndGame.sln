@@ -1,0 +1,38 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37710.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DotAndGame", "DotAndGame\DotAndGame.csproj", "{6177515D-7BA8-4D66-B457-DE7600DC0A83}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DotAndGame.Server", "DotAndGame.Server\DotAndGame.Server.csproj", "{017E8C44-31E4-4A07-B8B9-F2D1F32B45B1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DotAndGame.Client.Console", "DotAndGame.Client.Console\DotAndGame.Client.Console.csproj", "{DD6D4B6A-22D2-45C4-A307-FC06AF12EBC5}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{6177515D-7BA8-4D66-B457-DE7600DC0A83}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6177515D-7BA8-4D66-B457-DE7600DC0A83}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6177515D-7BA8-4D66-B457-DE7600DC0A83}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{6177515D-7BA8-4D66-B457-DE7600DC0A83}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6177515D-7BA8-4D66-B457-DE7600DC0A83}.Release|Any CPU.Build.0 = Release|Any CPU
+		{017E8C44-31E4-4A07-B8B9-F2D1F32B45B1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{017E8C44-31E4-4A07-B8B9-F2D1F32B45B1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{017E8C44-31E4-4A07-B8B9-F2D1F32B45B1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{017E8C44-31E4-4A07-B8B9-F2D1F32B45B1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DD6D4B6A-22D2-45C4-A307-FC06AF12EBC5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DD6D4B6A-22D2-45C4-A307-FC06AF12EBC5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DD6D4B6A-22D2-45C4-A307-FC06AF12EBC5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DD6D4B6A-22D2-45C4-A307-FC06AF12EBC5}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {3D82DF03-C314-4A5B-918B-F70C6BEDC2BE}
+	EndGlobalSection
+EndGlobal
