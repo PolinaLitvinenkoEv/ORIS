@@ -11,12 +11,12 @@ services:
     ports:
       - "5432:5432"
     volumes:
-      - ./seed.sql:/docker-entrypoint-initdb.d/seed.sql
+      - ./MyHttpServer/DataBase/seed.sql:/docker-entrypoint-initdb.d/seed.sql
     networks:
       - app-network
 
   web:
-    build: .
+    build: . 
     container_name: machi_koro_web
     ports:
       - "8888:8888"
